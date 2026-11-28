@@ -5,8 +5,7 @@ organized, how data moves through it, and how to adapt the same structure to
 other cosmology problems. It is intended for researchers who want to reuse
 individual pieces as well as contributors extending the package.
 
-For the scientific decision record, resource constraints, and current
-milestones, see [`../Cosmology_Research_Framework_Project_Plan.md`](../Cosmology_Research_Framework_Project_Plan.md).
+For the public project status and potential next steps, see [`../ROADMAP.md`](../ROADMAP.md).
 For commands to prepare data and run the current example, see [`../README.md`](../README.md).
 
 ## Current problem
