@@ -33,6 +33,9 @@ Current reusable pieces include:
 - A replaceable simulation-summary interpolator, a small grid baseline, and a
   Cobaya likelihood runner.
 - A synthetic example that runs without downloading astronomy data.
+- Curated [simulation](data_sources/simulations.md) and
+  [observation](data_sources/observations.md) source guides, plus opt-in
+  acquisition adapters for SPARC/VizieR and CAMELS/Globus.
 
 ## Quick start
 
@@ -53,12 +56,50 @@ For the real-data workflow, install its optional dependencies:
 
 Place the five selected CAMELS `groups_090.hdf5` catalogs in
 `data/raw/camels/illustrisTNG_1P/`, their parameter metadata in
-`data/raw/camels/`, and the official SPARC tables in `data/raw/sparc/`. The
+`data/raw/camels/`, and either the official SPARC tables or the acquired
+VizieR CSV tables in `data/raw/sparc/`. The
 required filenames are listed in
 [`cosmology_workflow/workflows/real_data.py`](cosmology_workflow/workflows/real_data.py).
 CAMELS catalogs are available from the [public Flatiron mirror](https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/);
 SPARC tables are available from the [official SPARC site](https://astroweb.cwru.edu/SPARC/).
 No raw catalogs or rotation-curve archives are tracked here.
+
+## Data source discovery and acquisition
+
+Browse the compact [simulation source guide](data_sources/simulations.md) and
+[observation source guide](data_sources/observations.md). The guides link to
+official service documentation for details.
+
+SPARC can be retrieved explicitly through Astroquery/VizieR. This writes
+`table1.csv`, `table2.csv`, and a checksum/provenance manifest under
+`data/raw/sparc/`; the real-data workflow reads these CSVs directly. The
+adapter currently defaults to the CfA VizieR mirror because CDS has reported
+degraded access; pass `vizier_server="vizier.idia.ac.za"` to select the IDIA
+mirror instead.
+
+```bash
+.venv/bin/python -m pip install -e '.[astroquery]'
+.venv/bin/python -c 'from cosmology_workflow.acquisition.sparc import download_sparc; print(download_sparc(project_root="."))'
+```
+
+CAMELS uses the Globus SDK. Install its optional dependency and set
+`GLOBUS_CLIENT_ID` to a registered Native App client ID. Use
+`list_camels(path=...)` to inspect one collection directory, select entries,
+call `plan_camels_transfer(...)` to inspect the budget, then submit the chosen
+files with `submit_camels_transfer(...)`. The destination must be a Globus
+collection available to your account; its path should map to the intended
+project data directory. For a local computer, install and configure Globus
+Connect Personal, then use that computer's collection ID and the local path
+that maps to `data/raw/camels/`. The code submits the destination you provide;
+it does not configure or select your local endpoint. The returned task ID can
+be checked later with `get_camels_transfer_status(...)`. See
+[`cosmology_workflow/acquisition/globus_camels.py`](cosmology_workflow/acquisition/globus_camels.py)
+for the API details. Credential-dependent Globus login and transfer testing
+is left to the user.
+
+```bash
+.venv/bin/python -m pip install -e '.[globus]'
+```
 
 Then prepare the compact tables and run holdout recovery plus the SPARC fit:
 

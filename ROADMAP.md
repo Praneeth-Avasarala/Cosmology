@@ -12,13 +12,23 @@ This is a short list of possible next steps, not a scheduled release plan.
 
 ## Add reusable data acquisition
 
-- Separate source discovery and transfer from parsing and scientific
-  preparation.
-- Support explicit provider adapters such as HTTPS, Globus, archive APIs, and
-  user-supplied local files.
-- Preflight metadata and file sizes, respect storage limits, verify checksums,
-  and preserve retrieval provenance. Network access should be invoked by a
-  workflow, never triggered on import.
+- Initial source guides, a source registry, storage preflight, and explicit
+  SPARC/VizieR and CAMELS/Globus adapters are implemented.
+- The SPARC adapter writes source tables and a retrieval manifest; the current
+  real-data workflow accepts its CSV output. Real retrieval has not yet been
+  run in this environment.
+- The Globus adapter lists selected CAMELS files, checks estimated storage,
+  submits a transfer to a user-selected destination collection, and exposes
+  task status. Credential-dependent login and transfer testing remains
+  pending.
+- For a user's local computer, configure it as a Globus Connect Personal
+  collection, then provide that collection ID and a destination path mapped to
+  the project data directory. The SDK does not select or configure the local
+  destination automatically.
+- Next: complete a small user-authenticated CAMELS transfer, verify the
+  destination layout and data-reader handoff, then add further providers.
+- Optional provider dependencies are declared as install extras; they have not
+  been installed in the current environment.
 
 ## Expand to other research problems
 

@@ -29,13 +29,17 @@ recovery.
 ## Package structure
 
 ```text
-cosmology_workflow/
-├── acquisition/ source discovery, preflight, transfer, and local data cache (future)
-├── data/        source readers, normalized data contracts, generic CSV readers
-├── forward/    simulation-backed prediction components
-├── inference/  likelihoods and inference backends
-├── workflows/  operations that connect data, predictions, and inference
-└── PROJECT_GUIDE.md
+.
+├── cosmology_workflow/
+│   ├── acquisition/ source registry, preflight, and explicit source adapters
+│   ├── data/        source readers, normalized data contracts, generic CSV readers
+│   ├── forward/     simulation-backed prediction components
+│   ├── inference/   likelihoods and inference backends
+│   ├── workflows/   operations that connect data, predictions, and inference
+│   └── PROJECT_GUIDE.md
+└── data_sources/
+    ├── simulations.md
+    └── observations.md
 ```
 
 ### `data/`: source formats and common data shapes
@@ -55,23 +59,31 @@ Source readers know about file formats, source column names, units, and
 source-specific selection. They should convert these into clear quantities
 before handing results to downstream components.
 
-### Future `acquisition/`: retrieve and stage source files
+### `acquisition/`: discover, preflight, and retrieve source files
 
-Data acquisition is a planned package capability, separate from `data/`
-parsing. A future acquisition layer can provide reusable connectors for
-different sources and transport methods, such as direct HTTPS, Globus, archive
-APIs, or user-supplied local files. Its job should be to discover candidate
-files, inspect metadata and sizes before transfer, enforce storage limits,
-retrieve approved inputs, verify checksums when available, and record
-provenance. It should hand local staged files to source readers; it should
-not contain format-specific scientific parsing or observable derivation.
+Data acquisition is separate from `data/` parsing. The initial layer includes
+a small source registry, storage preflight, an Astroquery/VizieR adapter for
+SPARC, and a Globus SDK adapter for selected CAMELS files. The compact source
+guides in [`../data_sources/simulations.md`](../data_sources/simulations.md)
+and [`../data_sources/observations.md`](../data_sources/observations.md) link
+to broader official documentation. The registry marks whether a source has an
+adapter or is documented only.
 
-Keep acquisition providers replaceable behind a small interface. A source
-definition should say what files are needed and how to identify them; a
-provider should say how to locate and transfer them. Workflows should be able
-to use an already-staged local file without requiring network access. Network
-authentication and downloads should happen only when an acquisition action is
-explicitly invoked, never during package import.
+Keep acquisition providers replaceable behind a small interface. Source
+selection and transfer are explicit calls; importing the package does not
+authenticate or contact a remote service. Preflight reports selected files,
+estimated storage, existing data footprint, and configured limits before a
+transfer. The initial defaults cap raw inputs at 500 MB and the working data
+footprint (`data/raw/` plus `data/processed/`) at 1 GB. Globus transfers are
+submitted to a user-selected destination collection and return a task ID;
+users handle credential-dependent Globus testing. To receive files on a local
+computer, configure that computer with Globus Connect Personal and select its
+collection as the destination. The destination path is interpreted by that
+collection; point it to the project's `data/raw/camels/` location if the
+selected files should feed the current workflow. The adapter does not set up
+Globus Connect Personal or choose a destination automatically. Retrieved
+source files remain inputs to the existing readers; acquisition does not
+parse or derive scientific quantities.
 
 ### `forward/`: map simulation inputs to predictions
 
@@ -110,6 +122,9 @@ algorithms.
 ## Current logic flow
 
 ```text
+source guide -> select source/product -> preflight -> explicit acquisition
+    -> data/raw/ -> source reader -> normalized/prepared data
+
 CAMELS HDF5 catalogs
   -> convert catalog units and select simulated galaxies
   -> calculate M_DM(<R*,1/2>) versus M*
@@ -188,6 +203,8 @@ changing several of these simultaneously until the new path is validated.
 - Keep source discovery and file transfer separate from file parsing and
   scientific preparation. Preflight sizes, enforce storage caps, support
   local-file inputs, and record checksums and provenance for retrieved data.
+- Keep the human-facing source guides concise and link to official service
+  documentation. Update them when adding a source or changing adapter status.
 - Preserve units, selection rules, assumptions, and provenance alongside
   derived tables.
 - Record important scientific and architecture decisions in the project

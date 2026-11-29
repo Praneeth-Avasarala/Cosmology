@@ -18,6 +18,8 @@ real-data = [
     "astropy>=8,<9",
     "cobaya>=3.6,<4",
 ]
+astroquery = ["astroquery>=0.4.11,<0.5"]
+globus = ["globus-sdk>=4,<5"]
 
 [tool.setuptools.packages.find]
 include = ["cosmology_workflow*"]

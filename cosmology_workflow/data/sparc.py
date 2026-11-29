@@ -16,13 +16,33 @@ G_KPC_KMS2_MSUN = 4.30091e-6
 
 
 def read_sparc_tables(table1_path: str | Path, table2_path: str | Path):
-    """Read official whitespace Table 1 and CDS-formatted Table 2."""
-    galaxies = ascii.read(
-        table1_path, format="basic", header_start=97, data_start=98,
-        names=TABLE1_COLUMNS, guess=False,
-    )
-    curves = ascii.read(table2_path, format="cds")
+    """Read official MRT tables or CSVs acquired through VizieR."""
+    table1_path = Path(table1_path)
+    table2_path = Path(table2_path)
+    if table1_path.suffix.lower() == ".csv":
+        galaxies = ascii.read(table1_path, format="csv")
+        _rename_first_available(galaxies, {
+            "Name": "Galaxy", "i": "Inc", "e_i": "e_Inc", "Dist": "D",
+            "e_Dist": "e_D", "f_Dist": "f_D", "L3.6": "L36", "Qual": "Q",
+        })
+    else:
+        galaxies = ascii.read(
+            table1_path, format="basic", header_start=97, data_start=98,
+            names=TABLE1_COLUMNS, guess=False,
+        )
+    if table2_path.suffix.lower() == ".csv":
+        curves = ascii.read(table2_path, format="csv")
+        _rename_first_available(curves, {"Name": "ID", "Rad": "R", "Vbulge": "Vbul"})
+    else:
+        curves = ascii.read(table2_path, format="cds")
     return galaxies, curves
+
+
+def _rename_first_available(table, aliases: dict[str, str]) -> None:
+    """Normalize VizieR's source labels to the names used by the reader."""
+    for source, target in aliases.items():
+        if source in table.colnames and target not in table.colnames:
+            table.rename_column(source, target)
 
 
 def derive_sparc_central_dm(

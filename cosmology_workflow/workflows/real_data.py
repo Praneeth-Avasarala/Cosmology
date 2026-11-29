@@ -38,8 +38,14 @@ def sha256(path: Path) -> str:
 def build(raw_dir: Path, output_dir: Path) -> dict:
     output_dir.mkdir(parents=True, exist_ok=True)
     sparc_dir = raw_dir / "sparc"
+    sparc_table1 = _first_existing(
+        sparc_dir / "SPARC_Lelli2016c.mrt", sparc_dir / "table1.csv"
+    )
+    sparc_table2 = _first_existing(
+        sparc_dir / "MassModels_Lelli2016c.mrt", sparc_dir / "table2.csv"
+    )
     galaxies, curves = read_sparc_tables(
-        sparc_dir / "SPARC_Lelli2016c.mrt", sparc_dir / "MassModels_Lelli2016c.mrt"
+        sparc_table1, sparc_table2
     )
     observations = derive_sparc_central_dm(galaxies, curves)
     sparc_csv = output_dir / "sparc_central_dm.csv"
@@ -142,6 +148,14 @@ def build(raw_dir: Path, output_dir: Path) -> dict:
     manifest_path = output_dir / "data_manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
+
+
+def _first_existing(*paths: Path) -> Path:
+    for path in paths:
+        if path.is_file():
+            return path
+    expected = ", ".join(str(path) for path in paths)
+    raise FileNotFoundError(f"Required source table was not found; expected one of: {expected}")
 
 
 if __name__ == "__main__":
