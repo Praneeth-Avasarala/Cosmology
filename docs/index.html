@@ -889,6 +889,21 @@
     .list-fold:not([open]) > summary.list-summary::before { content: "›"; }
     .list-fold > summary.list-summary:hover::before,
     .list-fold > summary.list-summary:focus-visible::before { color: #7cb7ff; }
+    /* For ordered lists, place the folding arrow before the list number. */
+    .node-content ol > li.list-item-collapsible::marker {
+      content: "⌄ " counter(list-item) ". ";
+      color: #aeb8c5;
+      font-weight: 700;
+    }
+    .node-content ol > li.list-item-collapsible:has(> details.list-fold:not([open]))::marker {
+      content: "› " counter(list-item) ". ";
+    }
+    .node-content ol > li.list-item-collapsible > details.list-fold > summary.list-summary {
+      /* The ordered-list marker now contains the arrow, so remove the
+         extra indentation reserved for the summary's own pseudo-arrow. */
+      padding-left: 0;
+    }
+    .node-content ol > li.list-item-collapsible > details.list-fold > summary.list-summary::before { display: none; }
     .list-fold > ul,
     .list-fold > ol { margin-top: 0.2em; }
     .node-content a { color: #7cb7ff; text-decoration: none; }
@@ -2660,8 +2675,7 @@
         </details>
       </li></ul>
         </details>
-      </li></ul>
-<ul><li class="list-item-collapsible">
+      </li><li class="list-item-collapsible">
         <details class="list-fold" open>
           <summary class="list-summary">Multi-valued stream  : Self-crossing streams (collisionless dynamics) + Phase separation &amp; mixing. Eg : Rocks, stars, boulders</summary>
           <ul><li class="list-item-collapsible">
@@ -2671,8 +2685,7 @@
         </details>
       </li><li>Vlassov-Poisson / Vlassov-maxwell solvers</li><li>Phase-space Tessellation / Folding algorithms</li></ul>
         </details>
-      </li></ul>
-<ul><li>Hybrid algorithms - model some particles as single-valued fluids and other particles as multi-valued streams</li></ul></details>
+      </li><li>Hybrid algorithms - model some particles as single-valued fluids and other particles as multi-valued streams</li></ul></details>
 <details class="heading-section heading-section-h2" open><summary class="heading-summary"><h2 id="questions-to-explore">questions to explore</h2></summary><ul><li class="list-item-collapsible">
         <details class="list-fold" open>
           <summary class="list-summary">how to know which algorithm is suited for a system ?</summary>
@@ -2782,9 +2795,7 @@
     data-canvas-height="600"
     
     style="left:3900px;top:2040px;width:920px;height:600px;background:#000000;border-color:#4a5565;--node-background-color:#000000;--node-border-color:#4a5565;"
-  ><div class="node-drag-strip" aria-hidden="true"></div><div class="node-controls"><button class="branch-focus-control" type="button" data-focus-node-id="7f5a29d9fb4bf959" aria-label="Focus branch" aria-pressed="false" title="Focus branch · 6 descendants" hidden><svg class="branch-focus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></svg></button><button class="branch-control" type="button" data-branch-node-id="7f5a29d9fb4bf959" aria-expanded="true" aria-label="Collapse branch · 6 descendants" title="Collapse branch · 6 descendants" hidden>−</button></div><button class="node-resize-handle node-resize-nw" type="button" data-resize-corner="nw" aria-label="Resize card from top left corner" title="Resize card"></button><button class="node-resize-handle node-resize-ne" type="button" data-resize-corner="ne" aria-label="Resize card from top right corner" title="Resize card"></button><button class="node-resize-handle node-resize-sw" type="button" data-resize-corner="sw" aria-label="Resize card from bottom left corner" title="Resize card"></button><button class="node-resize-handle node-resize-se" type="button" data-resize-corner="se" aria-label="Resize card from bottom right corner" title="Resize card"></button><div class="node-content"><details class="heading-section heading-section-h1" open><summary class="heading-summary"><h1 id="ai-artificial-intelligence">AI - Artificial Intelligence</h1></summary><details class="heading-section heading-section-h2" open><summary class="heading-summary"><h2 id="branches">Branches</h2></summary><details class="heading-section heading-section-h3" open><summary class="heading-summary"><h3 id="by-methodology-how-the-ai-thinks">By methodology (How the AI thinks)</h3></summary><ul><li><strong>Symbolic AI (Knowledge Representation &amp; Reasoning):</strong> Focuses on encoding human knowledge into formal logic, ontologies, and rules so machines can deduce answers. <em>(Expert systems live inside this branch).</em></li></ul>
-<ul><li><strong>Search, Planning, &amp; Optimization:</strong> Focuses on exploring state spaces, constraint satisfaction, and finding optimal sequences of actions to reach a goal.</li></ul>
-<ul><li><strong>Probabilistic &amp; Causal Reasoning:</strong> Models uncertainty, dependencies, and cause-and-effect relationships explicitly using probability theory and graphical structures (such as Bayesian networks).</li><li class="list-item-collapsible">
+  ><div class="node-drag-strip" aria-hidden="true"></div><div class="node-controls"><button class="branch-focus-control" type="button" data-focus-node-id="7f5a29d9fb4bf959" aria-label="Focus branch" aria-pressed="false" title="Focus branch · 6 descendants" hidden><svg class="branch-focus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></svg></button><button class="branch-control" type="button" data-branch-node-id="7f5a29d9fb4bf959" aria-expanded="true" aria-label="Collapse branch · 6 descendants" title="Collapse branch · 6 descendants" hidden>−</button></div><button class="node-resize-handle node-resize-nw" type="button" data-resize-corner="nw" aria-label="Resize card from top left corner" title="Resize card"></button><button class="node-resize-handle node-resize-ne" type="button" data-resize-corner="ne" aria-label="Resize card from top right corner" title="Resize card"></button><button class="node-resize-handle node-resize-sw" type="button" data-resize-corner="sw" aria-label="Resize card from bottom left corner" title="Resize card"></button><button class="node-resize-handle node-resize-se" type="button" data-resize-corner="se" aria-label="Resize card from bottom right corner" title="Resize card"></button><div class="node-content"><details class="heading-section heading-section-h1" open><summary class="heading-summary"><h1 id="ai-artificial-intelligence">AI - Artificial Intelligence</h1></summary><details class="heading-section heading-section-h2" open><summary class="heading-summary"><h2 id="branches">Branches</h2></summary><details class="heading-section heading-section-h3" open><summary class="heading-summary"><h3 id="by-methodology-how-the-ai-thinks">By methodology (How the AI thinks)</h3></summary><ul><li><strong>Symbolic AI (Knowledge Representation &amp; Reasoning):</strong> Focuses on encoding human knowledge into formal logic, ontologies, and rules so machines can deduce answers. <em>(Expert systems live inside this branch).</em></li><li><strong>Search, Planning, &amp; Optimization:</strong> Focuses on exploring state spaces, constraint satisfaction, and finding optimal sequences of actions to reach a goal.</li><li><strong>Probabilistic &amp; Causal Reasoning:</strong> Models uncertainty, dependencies, and cause-and-effect relationships explicitly using probability theory and graphical structures (such as Bayesian networks).</li><li class="list-item-collapsible">
         <details class="list-fold" open>
           <summary class="list-summary"><strong>Machine Learning (ML):</strong> Focuses on algorithms that learn statistical patterns and behaviors directly from data. <em>(Deep learning and reinforcement learning live inside this branch).</em></summary>
           <ul><li>Focused on building systems that learn from data to improve their performance without being explicitly programmed.</li><li class="list-item-collapsible">
@@ -2846,8 +2857,7 @@
           <summary class="list-summary">Interesting reels, github repos</summary>
           <ul><li><a href="https://www.instagram.com/reel/DgNl2K2B3zG/" target="_blank" rel="noopener noreferrer">https://www.instagram.com/reel/DgNl2K2B3zG/</a></li><li>Skill-distill github</li></ul>
         </details>
-      </li></ul>
-<ul><li class="list-item-collapsible">
+      </li><li class="list-item-collapsible">
         <details class="list-fold" open>
           <summary class="list-summary">API gateways</summary>
           <ul><li>Cloud-hosted closed source : Openrouter</li><li>Open source, can run locally : Omnirouter, Freellmapi </li></ul>
@@ -2857,20 +2867,17 @@
           <summary class="list-summary">Designing prompts</summary>
           <ul><li>In traditional prompt engineering, <strong>you</strong> (the human) have to guess upfront what context the model will need, fetch it yourself, and manually stuff it into the prompt. With MCP, you shift to <strong>model-driven context engineering</strong>: you give the model a menu of capabilities, and the model dynamically engineers its own next prompt by requesting the exact data or actions it realizes it needs mid-task.</li></ul>
         </details>
-      </li></ul>
-<ul><li class="list-item-collapsible">
+      </li><li class="list-item-collapsible">
         <details class="list-fold" open>
           <summary class="list-summary">Coding agent runtimes</summary>
           <ul><li>Hermes Agent, OpenCode,  Pi, Orca, T3 code, Aider, Goose, Plandex, OpenHands, Cline / Roo Code (VS Code extensions). Claude Code. Claude Agent SDK, Cloudflare Code mode MCP server</li><li>Open source, can run locally : Hermes Agent, OpenCode, T3 code, Aider,  Cline / Roo Code (VS Code extensions)</li><li>Closed-source : Claude Code, Claude Code CLI</li></ul>
         </details>
-      </li></ul>
-<ul><li class="list-item-collapsible">
+      </li><li class="list-item-collapsible">
         <details class="list-fold" open>
           <summary class="list-summary">Engineering knowledge and workflow tools</summary>
           <ul><li>Ponytail, pstack, Beads Agent skills</li></ul>
         </details>
-      </li></ul>
-<ul><li class="list-item-collapsible">
+      </li><li class="list-item-collapsible">
         <details class="list-fold" open>
           <summary class="list-summary">Validating agent output automatically</summary>
           <ul><li class="list-item-collapsible">
@@ -2890,14 +2897,12 @@
         </details>
       </li></ul>
         </details>
-      </li></ul>
-<ul><li class="list-item-collapsible">
+      </li><li class="list-item-collapsible">
         <details class="list-fold" open>
           <summary class="list-summary">Retrieval </summary>
           <ul><li>RAG</li><li>Embedding models</li><li>STAIRS</li></ul>
         </details>
-      </li></ul>
-<ul><li class="list-item-collapsible">
+      </li><li class="list-item-collapsible">
         <details class="list-fold" open>
           <summary class="list-summary">Full access to the tensor layers</summary>
           <ul><li>llama.cpp, huggingface transformers, Accelerate</li></ul>
@@ -2929,8 +2934,7 @@
         </details>
       </li></ul>
         </details>
-      </li></ol>
-<ol><li class="list-item-collapsible">
+      </li><li class="list-item-collapsible">
         <details class="list-fold" open>
           <summary class="list-summary">Virtual Private Server (VPS / Cloud VM)</summary>
           <ul><li class="list-item-collapsible">
@@ -2945,8 +2949,7 @@
         </details>
       </li></ul>
         </details>
-      </li></ol>
-<ol><li class="list-item-collapsible">
+      </li><li class="list-item-collapsible">
         <details class="list-fold" open>
           <summary class="list-summary">Serverless Hardware (On-Demand Containers / GPUs)</summary>
           <ul><li class="list-item-collapsible">
@@ -2961,8 +2964,7 @@
         </details>
       </li></ul>
         </details>
-      </li></ol>
-<ol><li class="list-item-collapsible">
+      </li><li class="list-item-collapsible">
         <details class="list-fold" open>
           <summary class="list-summary">Serverless Development API (Functions)</summary>
           <ul><li class="list-item-collapsible">
@@ -3040,10 +3042,7 @@
   ><div class="node-drag-strip" aria-hidden="true"></div><div class="node-controls"><button class="branch-focus-control" type="button" data-focus-node-id="81f3c7c5036da1d2" aria-label="Focus node" aria-pressed="false" title="Focus node" hidden><svg class="branch-focus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></svg></button></div><button class="node-resize-handle node-resize-nw" type="button" data-resize-corner="nw" aria-label="Resize card from top left corner" title="Resize card"></button><button class="node-resize-handle node-resize-ne" type="button" data-resize-corner="ne" aria-label="Resize card from top right corner" title="Resize card"></button><button class="node-resize-handle node-resize-sw" type="button" data-resize-corner="sw" aria-label="Resize card from bottom left corner" title="Resize card"></button><button class="node-resize-handle node-resize-se" type="button" data-resize-corner="se" aria-label="Resize card from bottom right corner" title="Resize card"></button><div class="node-content"><details class="heading-section heading-section-h2" open><summary class="heading-summary"><h2 id="generative-models-llms-diffusion-models">Generative Models - LLMs, Diffusion models</h2></summary><ul><li class="list-item-collapsible">
         <details class="list-fold" open>
           <summary class="list-summary">Cloud models </summary>
-          <ul><li>ChatGPT, Codex, Claude, Google AI, Google Gemini, Meta, Deepseek</li><li>Boardy AI : Connects people </li></ul>
-        </details>
-      </li></ul>
-<ul><li class="list-item-collapsible">
+          <ul><li>ChatGPT, Codex, Claude, Google AI, Google Gemini, Meta, Deepseek</li><li>Boardy AI : Connects people </li><li class="list-item-collapsible">
         <details class="list-fold" open>
           <summary class="list-summary">Free serverless AI inference APIs </summary>
           <ul><li class="list-item-collapsible">
@@ -3064,7 +3063,8 @@
       </li></ul>
         </details>
       </li></ul>
-<ul><li class="list-item-collapsible">
+        </details>
+      </li><li class="list-item-collapsible">
         <details class="list-fold" open>
           <summary class="list-summary">Openweight/Opensource models </summary>
           <ul><li>qwen, qwen coder, deepseek, inkling 2 mini</li><li class="list-item-collapsible">
