@@ -806,6 +806,32 @@
       width: 0;
       height: 0;
     }
+    .node-scroll-hint {
+      position: absolute;
+      z-index: 5;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 20px 8px 7px;
+      background: linear-gradient(to bottom, transparent, var(--node-background-color) 58%);
+      color: #aeb8c5;
+      font-size: 11px;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      pointer-events: none;
+      user-select: none;
+    }
+    .node-scroll-hint[hidden] {
+      display: none;
+    }
+    .node-scroll-hint-arrow {
+      font-size: 14px;
+      line-height: 0.9;
+    }
     .node-content h1, .node-content h2, .node-content h3, .node-content h4, .node-content h5, .node-content h6 {
       margin: 0.5em 0 0.35em;
       line-height: 1.25;
@@ -2502,7 +2528,7 @@
           <summary class="list-summary">Python packages</summary>
           <ul><li>Astropy, Astroquery</li></ul>
         </details>
-      </li></ul></details></details></div></div>
+      </li></ul></details></details></div><div class="node-scroll-hint" aria-hidden="true" hidden><span>More below</span><span class="node-scroll-hint-arrow">↓</span></div></div>
 <div
     id="node-97ae36b3bc312ba4"
     class="node text"
@@ -2520,7 +2546,7 @@
           <ul><li>New ideas or updating old ideas</li><li>Could be more than one possible explanations</li></ul>
         </details>
       </li><li>Make forward models for proposed ideas. </li></ul>
-<details class="heading-section heading-section-h2" open><summary class="heading-summary"><h2 id="some-theories">Some Theories</h2></summary><ul><li>Dark matter and Dark energy : <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Λ</mi><mi>C</mi><mi>D</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">\Lambda CDM</annotation></semantics></math></span> model</li><li>Early Universe : Inflation model</li></ul></details></details></div></div>
+<details class="heading-section heading-section-h2" open><summary class="heading-summary"><h2 id="some-theories">Some Theories</h2></summary><ul><li>Dark matter and Dark energy : <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Λ</mi><mi>C</mi><mi>D</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">\Lambda CDM</annotation></semantics></math></span> model</li><li>Early Universe : Inflation model</li></ul></details></details></div><div class="node-scroll-hint" aria-hidden="true" hidden><span>More below</span><span class="node-scroll-hint-arrow">↓</span></div></div>
 <div
     id="node-ddabe167c15e8301"
     class="node text"
@@ -2532,7 +2558,7 @@
     
     style="left:3970px;top:3685px;width:740px;height:275px;background:#000000;border-color:#4a5565;--node-background-color:#000000;--node-border-color:#4a5565;"
   ><div class="node-drag-strip" aria-hidden="true"></div><div class="node-controls"><button class="branch-focus-control" type="button" data-focus-node-id="ddabe167c15e8301" aria-label="Focus branch" aria-pressed="false" title="Focus branch · 15 descendants" hidden><svg class="branch-focus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></svg></button><button class="branch-control" type="button" data-branch-node-id="ddabe167c15e8301" aria-expanded="true" aria-label="Collapse branch · 15 descendants" title="Collapse branch · 15 descendants" hidden>−</button></div><button class="node-resize-handle node-resize-nw" type="button" data-resize-corner="nw" aria-label="Resize card from top left corner" title="Resize card"></button><button class="node-resize-handle node-resize-ne" type="button" data-resize-corner="ne" aria-label="Resize card from top right corner" title="Resize card"></button><button class="node-resize-handle node-resize-sw" type="button" data-resize-corner="sw" aria-label="Resize card from bottom left corner" title="Resize card"></button><button class="node-resize-handle node-resize-se" type="button" data-resize-corner="se" aria-label="Resize card from bottom right corner" title="Resize card"></button><div class="node-content"><details class="heading-section heading-section-h1" open><summary class="heading-summary"><h1 id="4-infer-from-real-observations-using-theories">4. Infer from real observations using theories</h1></summary><p>Once data is collected, cosmologists work backward using statistics to determine which theoretical model, and which specific numbers, like the age or expansion rate of the universe, best fits the evidence. Because different datasets probe different eras of cosmic history, researchers often combine multiple surveys (&quot;joint inference&quot;) to narrow down the possibilities.</p>
-<ul><li>Model Parameter Inference</li><li>Joint Inference</li><li>Model Comparision, discrimination</li></ul></details></div></div>
+<ul><li>Model Parameter Inference</li><li>Joint Inference</li><li>Model Comparision, discrimination</li></ul></details></div><div class="node-scroll-hint" aria-hidden="true" hidden><span>More below</span><span class="node-scroll-hint-arrow">↓</span></div></div>
 <div
     id="node-d461e4d9d790169e"
     class="node text"
@@ -2545,7 +2571,7 @@
     style="left:3890px;top:4259px;width:860px;height:281px;background:#000000;border-color:#4a5565;--node-background-color:#000000;--node-border-color:#4a5565;"
   ><div class="node-drag-strip" aria-hidden="true"></div><div class="node-controls"><button class="branch-focus-control" type="button" data-focus-node-id="d461e4d9d790169e" aria-label="Focus branch" aria-pressed="false" title="Focus branch · 15 descendants" hidden><svg class="branch-focus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></svg></button><button class="branch-control" type="button" data-branch-node-id="d461e4d9d790169e" aria-expanded="true" aria-label="Collapse branch · 15 descendants" title="Collapse branch · 15 descendants" hidden>−</button></div><button class="node-resize-handle node-resize-nw" type="button" data-resize-corner="nw" aria-label="Resize card from top left corner" title="Resize card"></button><button class="node-resize-handle node-resize-ne" type="button" data-resize-corner="ne" aria-label="Resize card from top right corner" title="Resize card"></button><button class="node-resize-handle node-resize-sw" type="button" data-resize-corner="sw" aria-label="Resize card from bottom left corner" title="Resize card"></button><button class="node-resize-handle node-resize-se" type="button" data-resize-corner="se" aria-label="Resize card from bottom right corner" title="Resize card"></button><div class="node-content"><details class="heading-section heading-section-h1" open><summary class="heading-summary"><h1 id="5-design-next-experiment">5. Design next experiment</h1></summary><p>Sometimes two competing theories make the exact same predictions for current telescopes—a stalemate known as &quot;theoretical degeneracy.&quot; To break the tie, cosmologists design next-generation instruments and surveys specifically targeted to look where those theories disagree, or to sharpen blurry measurements until only one explanation survives.</p>
 <p>Design experiment to</p>
-<ul><li>observe a theoretical prediction that&#39;s not commonly predicted by all candidate models. break theoretical degeneracy. </li><li>improve accuracy of old observations. increase signal to noise ratio. reduce model parameter uncertainty.</li></ul></details></div></div>
+<ul><li>observe a theoretical prediction that&#39;s not commonly predicted by all candidate models. break theoretical degeneracy. </li><li>improve accuracy of old observations. increase signal to noise ratio. reduce model parameter uncertainty.</li></ul></details></div><div class="node-scroll-hint" aria-hidden="true" hidden><span>More below</span><span class="node-scroll-hint-arrow">↓</span></div></div>
 <div
     id="node-8719427bbd03c359"
     class="node text"
@@ -2567,7 +2593,7 @@
           <summary class="list-summary"><a href="https://quijote-simulations.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">Quijote-collection</a> : best suitable for studying large scale cosmological features <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mtext> </mtext><mtext>Gpc</mtext><mi mathvariant="normal">/</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">(1\, \text{Gpc}/h</annotation></semantics></math></span> boxes) </summary>
           <ul><li>A massive suite of N-body simulations best suited for studying large-scale cosmic web structures (halos, voids, density fields, BAO) and quantifying cosmological parameter information.</li></ul>
         </details>
-      </li><li>constrained-cosmological-simulations</li><li>AbacusSummit</li><li><a href="https://github.com/eltevo/StePS/" target="_blank" rel="noopener noreferrer">StePS-simulations</a></li><li>Uchuu-simulation-suite</li></ul></details></details></div></div>
+      </li><li>constrained-cosmological-simulations</li><li>AbacusSummit</li><li><a href="https://github.com/eltevo/StePS/" target="_blank" rel="noopener noreferrer">StePS-simulations</a></li><li>Uchuu-simulation-suite</li></ul></details></details></div><div class="node-scroll-hint" aria-hidden="true" hidden><span>More below</span><span class="node-scroll-hint-arrow">↓</span></div></div>
 <div
     id="node-f4179ec3aafe4256"
     class="node text"
@@ -2677,7 +2703,7 @@
         </details>
       </li></ul>
         </details>
-      </li></ul></details></details></div></div>
+      </li></ul></details></details></div><div class="node-scroll-hint" aria-hidden="true" hidden><span>More below</span><span class="node-scroll-hint-arrow">↓</span></div></div>
 <div
     id="node-def62426ca206582"
     class="node text"
@@ -2689,7 +2715,7 @@
     
     style="left:1130px;top:4000px;width:700px;height:260px;background:#000000;border-color:#4a5565;--node-background-color:#000000;--node-border-color:#4a5565;"
   ><div class="node-drag-strip" aria-hidden="true"></div><div class="node-controls"><button class="branch-focus-control" type="button" data-focus-node-id="def62426ca206582" aria-label="Focus branch" aria-pressed="false" title="Focus branch · 15 descendants" hidden><svg class="branch-focus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></svg></button><button class="branch-control" type="button" data-branch-node-id="def62426ca206582" aria-expanded="true" aria-label="Collapse branch · 15 descendants" title="Collapse branch · 15 descendants" hidden>−</button></div><button class="node-resize-handle node-resize-nw" type="button" data-resize-corner="nw" aria-label="Resize card from top left corner" title="Resize card"></button><button class="node-resize-handle node-resize-ne" type="button" data-resize-corner="ne" aria-label="Resize card from top right corner" title="Resize card"></button><button class="node-resize-handle node-resize-sw" type="button" data-resize-corner="sw" aria-label="Resize card from bottom left corner" title="Resize card"></button><button class="node-resize-handle node-resize-se" type="button" data-resize-corner="se" aria-label="Resize card from bottom right corner" title="Resize card"></button><div class="node-content"><details class="heading-section heading-section-h1" open><summary class="heading-summary"><h1 id="21-simulate">2.1 Simulate</h1></summary><p>The universe is too vast and evolves too slowly to run experiments in a lab, so cosmologists build virtual universes inside supercomputers. By plugging mathematical theories and initial conditions into massive simulations, researchers watch how gravity and gas physics sculpt the cosmic web over billions of years.</p>
-<ul><li>Take hypotheses/theories, generate forward models and simulate the universe</li></ul></details></div></div>
+<ul><li>Take hypotheses/theories, generate forward models and simulate the universe</li></ul></details></div><div class="node-scroll-hint" aria-hidden="true" hidden><span>More below</span><span class="node-scroll-hint-arrow">↓</span></div></div>
 <div
     id="node-c01f1c084ace0782"
     class="node text"
@@ -2701,7 +2727,7 @@
     
     style="left:1730px;top:3200px;width:582px;height:285px;background:#000000;border-color:#4a5565;--node-background-color:#000000;--node-border-color:#4a5565;"
   ><div class="node-drag-strip" aria-hidden="true"></div><div class="node-controls"><button class="branch-focus-control" type="button" data-focus-node-id="c01f1c084ace0782" aria-label="Focus branch" aria-pressed="false" title="Focus branch · 15 descendants" hidden><svg class="branch-focus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></svg></button><button class="branch-control" type="button" data-branch-node-id="c01f1c084ace0782" aria-expanded="true" aria-label="Collapse branch · 15 descendants" title="Collapse branch · 15 descendants" hidden>−</button></div><button class="node-resize-handle node-resize-nw" type="button" data-resize-corner="nw" aria-label="Resize card from top left corner" title="Resize card"></button><button class="node-resize-handle node-resize-ne" type="button" data-resize-corner="ne" aria-label="Resize card from top right corner" title="Resize card"></button><button class="node-resize-handle node-resize-sw" type="button" data-resize-corner="sw" aria-label="Resize card from bottom left corner" title="Resize card"></button><button class="node-resize-handle node-resize-se" type="button" data-resize-corner="se" aria-label="Resize card from bottom right corner" title="Resize card"></button><div class="node-content"><details class="heading-section heading-section-h1" open><summary class="heading-summary"><h1 id="3-generate-mock-observations">3. Generate Mock Observations</h1></summary><details class="heading-section heading-section-h2" open><summary class="heading-summary"><h2 id="add-observation-effects">Add observation effects</h2></summary><p>A raw computer simulation gives a god&#39;s-eye view of the universe, whereas real telescopes are limited by hardware, cosmic dust, and the speed of light. Before testing a theory, researchers pass their simulated universes through &quot;virtual telescopes&quot; to add realistic observational flaws and distortions, creating synthetic data that mimics a real sky survey.</p>
-<ul><li>Lightcone generation</li><li>Redshiftspace distortions</li><li>Spectral Energy Distrubution Fitting</li><li>Telescope resolution, survey masks</li><li>Point spread function</li></ul></details></details></div></div>
+<ul><li>Lightcone generation</li><li>Redshiftspace distortions</li><li>Spectral Energy Distrubution Fitting</li><li>Telescope resolution, survey masks</li><li>Point spread function</li></ul></details></details></div><div class="node-scroll-hint" aria-hidden="true" hidden><span>More below</span><span class="node-scroll-hint-arrow">↓</span></div></div>
 <div
     id="node-e84e4fea8c1eeea2"
     class="node text"
@@ -2712,7 +2738,7 @@
     data-canvas-height="237"
     
     style="left:2850px;top:3163px;width:660px;height:237px;background:#000000;border-color:#4a5565;--node-background-color:#000000;--node-border-color:#4a5565;"
-  ><div class="node-drag-strip" aria-hidden="true"></div><div class="node-controls"><button class="branch-focus-control" type="button" data-focus-node-id="e84e4fea8c1eeea2" aria-label="Focus branch" aria-pressed="false" title="Focus branch · 15 descendants" hidden><svg class="branch-focus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></svg></button><button class="branch-control" type="button" data-branch-node-id="e84e4fea8c1eeea2" aria-expanded="true" aria-label="Collapse branch · 15 descendants" title="Collapse branch · 15 descendants" hidden>−</button></div><button class="node-resize-handle node-resize-nw" type="button" data-resize-corner="nw" aria-label="Resize card from top left corner" title="Resize card"></button><button class="node-resize-handle node-resize-ne" type="button" data-resize-corner="ne" aria-label="Resize card from top right corner" title="Resize card"></button><button class="node-resize-handle node-resize-sw" type="button" data-resize-corner="sw" aria-label="Resize card from bottom left corner" title="Resize card"></button><button class="node-resize-handle node-resize-se" type="button" data-resize-corner="se" aria-label="Resize card from bottom right corner" title="Resize card"></button><div class="node-content"><details class="heading-section heading-section-h1" open><summary class="heading-summary"><h1 id="31-compare-with-real-observations">3.1 Compare with real observations</h1></summary><p>This is the reality check where theory meets data. Cosmologists line up their synthetic, mock observations side-by-side against actual telescope measurements to see if a theoretical model successfully reproduces the patterns, structures, and statistical properties of our real universe.</p></details></div></div>
+  ><div class="node-drag-strip" aria-hidden="true"></div><div class="node-controls"><button class="branch-focus-control" type="button" data-focus-node-id="e84e4fea8c1eeea2" aria-label="Focus branch" aria-pressed="false" title="Focus branch · 15 descendants" hidden><svg class="branch-focus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></svg></button><button class="branch-control" type="button" data-branch-node-id="e84e4fea8c1eeea2" aria-expanded="true" aria-label="Collapse branch · 15 descendants" title="Collapse branch · 15 descendants" hidden>−</button></div><button class="node-resize-handle node-resize-nw" type="button" data-resize-corner="nw" aria-label="Resize card from top left corner" title="Resize card"></button><button class="node-resize-handle node-resize-ne" type="button" data-resize-corner="ne" aria-label="Resize card from top right corner" title="Resize card"></button><button class="node-resize-handle node-resize-sw" type="button" data-resize-corner="sw" aria-label="Resize card from bottom left corner" title="Resize card"></button><button class="node-resize-handle node-resize-se" type="button" data-resize-corner="se" aria-label="Resize card from bottom right corner" title="Resize card"></button><div class="node-content"><details class="heading-section heading-section-h1" open><summary class="heading-summary"><h1 id="31-compare-with-real-observations">3.1 Compare with real observations</h1></summary><p>This is the reality check where theory meets data. Cosmologists line up their synthetic, mock observations side-by-side against actual telescope measurements to see if a theoretical model successfully reproduces the patterns, structures, and statistical properties of our real universe.</p></details></div><div class="node-scroll-hint" aria-hidden="true" hidden><span>More below</span><span class="node-scroll-hint-arrow">↓</span></div></div>
 <div
     id="node-81f3c7c5036da1d2"
     class="node text"
@@ -2738,7 +2764,7 @@
         </details>
       </li><li>qwen, qwen coder</li><li>deepseek</li><li>inkling 2 mini</li></ul>
         </details>
-      </li></ul></details></div></div>
+      </li></ul></details></div><div class="node-scroll-hint" aria-hidden="true" hidden><span>More below</span><span class="node-scroll-hint-arrow">↓</span></div></div>
 <div
     id="node-5fd26b8dd72bc1a4"
     class="node text"
@@ -2825,7 +2851,7 @@
           <summary class="list-summary">P2P/ decentralised GPU marketspace</summary>
           <ul><li>Vast.ai</li><li>Salad</li></ul>
         </details>
-      </li></ul></details></details></div></div>
+      </li></ul></details></details></div><div class="node-scroll-hint" aria-hidden="true" hidden><span>More below</span><span class="node-scroll-hint-arrow">↓</span></div></div>
 <div
     id="node-b6dd84f021611216"
     class="node text"
@@ -2836,7 +2862,7 @@
     data-canvas-height="80"
     
     style="left:3150px;top:1440px;width:240px;height:80px;background:#000000;border-color:#4a5565;--node-background-color:#000000;--node-border-color:#4a5565;"
-  ><div class="node-drag-strip" aria-hidden="true"></div><div class="node-controls"><button class="branch-focus-control" type="button" data-focus-node-id="b6dd84f021611216" aria-label="Focus node" aria-pressed="false" title="Focus node" hidden><svg class="branch-focus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></svg></button></div><button class="node-resize-handle node-resize-nw" type="button" data-resize-corner="nw" aria-label="Resize card from top left corner" title="Resize card"></button><button class="node-resize-handle node-resize-ne" type="button" data-resize-corner="ne" aria-label="Resize card from top right corner" title="Resize card"></button><button class="node-resize-handle node-resize-sw" type="button" data-resize-corner="sw" aria-label="Resize card from bottom left corner" title="Resize card"></button><button class="node-resize-handle node-resize-se" type="button" data-resize-corner="se" aria-label="Resize card from bottom right corner" title="Resize card"></button><div class="node-content"><details class="heading-section heading-section-h2" open><summary class="heading-summary"><h2 id="jev-models">JEV models</h2></summary></details></div></div>
+  ><div class="node-drag-strip" aria-hidden="true"></div><div class="node-controls"><button class="branch-focus-control" type="button" data-focus-node-id="b6dd84f021611216" aria-label="Focus node" aria-pressed="false" title="Focus node" hidden><svg class="branch-focus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></svg></button></div><button class="node-resize-handle node-resize-nw" type="button" data-resize-corner="nw" aria-label="Resize card from top left corner" title="Resize card"></button><button class="node-resize-handle node-resize-ne" type="button" data-resize-corner="ne" aria-label="Resize card from top right corner" title="Resize card"></button><button class="node-resize-handle node-resize-sw" type="button" data-resize-corner="sw" aria-label="Resize card from bottom left corner" title="Resize card"></button><button class="node-resize-handle node-resize-se" type="button" data-resize-corner="se" aria-label="Resize card from bottom right corner" title="Resize card"></button><div class="node-content"><details class="heading-section heading-section-h2" open><summary class="heading-summary"><h2 id="jev-models">JEV models</h2></summary></details></div><div class="node-scroll-hint" aria-hidden="true" hidden><span>More below</span><span class="node-scroll-hint-arrow">↓</span></div></div>
 <div
     id="node-25ee85104204aa9d"
     class="node text"
@@ -2847,7 +2873,7 @@
     data-canvas-height="220"
     
     style="left:3900px;top:1440px;width:580px;height:220px;background:#000000;border-color:#4a5565;--node-background-color:#000000;--node-border-color:#4a5565;"
-  ><div class="node-drag-strip" aria-hidden="true"></div><div class="node-controls"><button class="branch-focus-control" type="button" data-focus-node-id="25ee85104204aa9d" aria-label="Focus branch" aria-pressed="false" title="Focus branch · 4 descendants" hidden><svg class="branch-focus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></svg></button><button class="branch-control" type="button" data-branch-node-id="25ee85104204aa9d" aria-expanded="true" aria-label="Collapse branch · 4 descendants" title="Collapse branch · 4 descendants" hidden>−</button></div><button class="node-resize-handle node-resize-nw" type="button" data-resize-corner="nw" aria-label="Resize card from top left corner" title="Resize card"></button><button class="node-resize-handle node-resize-ne" type="button" data-resize-corner="ne" aria-label="Resize card from top right corner" title="Resize card"></button><button class="node-resize-handle node-resize-sw" type="button" data-resize-corner="sw" aria-label="Resize card from bottom left corner" title="Resize card"></button><button class="node-resize-handle node-resize-se" type="button" data-resize-corner="se" aria-label="Resize card from bottom right corner" title="Resize card"></button><div class="node-content"><details class="heading-section heading-section-h1" open><summary class="heading-summary"><h1 id="deep-learning-ann-architectures">Deep Learning : ANN architectures</h1></summary><details class="heading-section heading-section-h2" open><summary class="heading-summary"><h2 id="training-a-model">Training a model</h2></summary></details></details></div></div>
+  ><div class="node-drag-strip" aria-hidden="true"></div><div class="node-controls"><button class="branch-focus-control" type="button" data-focus-node-id="25ee85104204aa9d" aria-label="Focus branch" aria-pressed="false" title="Focus branch · 4 descendants" hidden><svg class="branch-focus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></svg></button><button class="branch-control" type="button" data-branch-node-id="25ee85104204aa9d" aria-expanded="true" aria-label="Collapse branch · 4 descendants" title="Collapse branch · 4 descendants" hidden>−</button></div><button class="node-resize-handle node-resize-nw" type="button" data-resize-corner="nw" aria-label="Resize card from top left corner" title="Resize card"></button><button class="node-resize-handle node-resize-ne" type="button" data-resize-corner="ne" aria-label="Resize card from top right corner" title="Resize card"></button><button class="node-resize-handle node-resize-sw" type="button" data-resize-corner="sw" aria-label="Resize card from bottom left corner" title="Resize card"></button><button class="node-resize-handle node-resize-se" type="button" data-resize-corner="se" aria-label="Resize card from bottom right corner" title="Resize card"></button><div class="node-content"><details class="heading-section heading-section-h1" open><summary class="heading-summary"><h1 id="deep-learning-ann-architectures">Deep Learning : ANN architectures</h1></summary><details class="heading-section heading-section-h2" open><summary class="heading-summary"><h2 id="training-a-model">Training a model</h2></summary></details></details></div><div class="node-scroll-hint" aria-hidden="true" hidden><span>More below</span><span class="node-scroll-hint-arrow">↓</span></div></div>
 <div
     id="node-6a00ab9698538289"
     class="node text"
@@ -2858,7 +2884,7 @@
     data-canvas-height="243"
     
     style="left:2971px;top:1600px;width:419px;height:243px;background:#000000;border-color:#4a5565;--node-background-color:#000000;--node-border-color:#4a5565;"
-  ><div class="node-drag-strip" aria-hidden="true"></div><div class="node-controls"><button class="branch-focus-control" type="button" data-focus-node-id="6a00ab9698538289" aria-label="Focus node" aria-pressed="false" title="Focus node" hidden><svg class="branch-focus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></svg></button></div><button class="node-resize-handle node-resize-nw" type="button" data-resize-corner="nw" aria-label="Resize card from top left corner" title="Resize card"></button><button class="node-resize-handle node-resize-ne" type="button" data-resize-corner="ne" aria-label="Resize card from top right corner" title="Resize card"></button><button class="node-resize-handle node-resize-sw" type="button" data-resize-corner="sw" aria-label="Resize card from bottom left corner" title="Resize card"></button><button class="node-resize-handle node-resize-se" type="button" data-resize-corner="se" aria-label="Resize card from bottom right corner" title="Resize card"></button><div class="node-content"><details class="heading-section heading-section-h2" open><summary class="heading-summary"><h2 id="latent-space-prediction-models">Latent-space prediction models</h2></summary><ul><li>JEPA</li><li>I-JEPA</li><li>V-JEPA</li></ul></details></div></div>
+  ><div class="node-drag-strip" aria-hidden="true"></div><div class="node-controls"><button class="branch-focus-control" type="button" data-focus-node-id="6a00ab9698538289" aria-label="Focus node" aria-pressed="false" title="Focus node" hidden><svg class="branch-focus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></svg></button></div><button class="node-resize-handle node-resize-nw" type="button" data-resize-corner="nw" aria-label="Resize card from top left corner" title="Resize card"></button><button class="node-resize-handle node-resize-ne" type="button" data-resize-corner="ne" aria-label="Resize card from top right corner" title="Resize card"></button><button class="node-resize-handle node-resize-sw" type="button" data-resize-corner="sw" aria-label="Resize card from bottom left corner" title="Resize card"></button><button class="node-resize-handle node-resize-se" type="button" data-resize-corner="se" aria-label="Resize card from bottom right corner" title="Resize card"></button><div class="node-content"><details class="heading-section heading-section-h2" open><summary class="heading-summary"><h2 id="latent-space-prediction-models">Latent-space prediction models</h2></summary><ul><li>JEPA</li><li>I-JEPA</li><li>V-JEPA</li></ul></details></div><div class="node-scroll-hint" aria-hidden="true" hidden><span>More below</span><span class="node-scroll-hint-arrow">↓</span></div></div>
 <div
     id="node-7f5a29d9fb4bf959"
     class="node text"
@@ -2917,7 +2943,7 @@
       </li></ul>
         </details>
       </li></ul></details>
-<details class="heading-section heading-section-h3" open><summary class="heading-summary"><h3 id="by-modality-what-the-ai-interacts-with">By modality (What the AI interacts with)</h3></summary><ul><li><strong>Natural Language Processing (NLP):</strong> Focuses on enabling machines to parse, understand, and generate human text and speech.</li><li><strong>Computer Vision:</strong> Focuses on extracting meaning, objects, and spatial structure from visual inputs like images and video.</li><li><strong>Robotics &amp; Embodied AI:</strong> Focuses on physical perception, kinematics, navigation, and control for machines interacting with the physical world.</li></ul></details></details></details></div></div>
+<details class="heading-section heading-section-h3" open><summary class="heading-summary"><h3 id="by-modality-what-the-ai-interacts-with">By modality (What the AI interacts with)</h3></summary><ul><li><strong>Natural Language Processing (NLP):</strong> Focuses on enabling machines to parse, understand, and generate human text and speech.</li><li><strong>Computer Vision:</strong> Focuses on extracting meaning, objects, and spatial structure from visual inputs like images and video.</li><li><strong>Robotics &amp; Embodied AI:</strong> Focuses on physical perception, kinematics, navigation, and control for machines interacting with the physical world.</li></ul></details></details></details></div><div class="node-scroll-hint" aria-hidden="true" hidden><span>More below</span><span class="node-scroll-hint-arrow">↓</span></div></div>
 <div
     id="node-435850f03566dab2"
     class="node text"
@@ -2989,7 +3015,7 @@
           <summary class="list-summary">Full access to the tensor layers</summary>
           <ul><li>llama.cpp, huggingface transformers, Accelerate</li></ul>
         </details>
-      </li><li>ToolGrad</li><li>AirLLM</li></ul></details></div></div>
+      </li><li>ToolGrad</li><li>AirLLM</li></ul></details></div><div class="node-scroll-hint" aria-hidden="true" hidden><span>More below</span><span class="node-scroll-hint-arrow">↓</span></div></div>
         
       </div>
     </div>
@@ -3181,6 +3207,34 @@
           if (window.matchMedia("(min-width: 721px)").matches && !canvasHelpDismissed) setCanvasHelpOpen(true);
         });
       }
+
+      function updateNodeScrollHint(content) {
+        const node = content.closest(".node");
+        const hint = node && node.querySelector(":scope > .node-scroll-hint");
+        if (!hint) return;
+        const hasMoreBelow = content.scrollHeight > content.clientHeight + 2
+          && content.scrollTop + content.clientHeight < content.scrollHeight - 2;
+        hint.hidden = !hasMoreBelow;
+      }
+      const nodeContentElements = Array.from(document.querySelectorAll(".node-content"));
+      const nodeContentResizeObserver = typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver((entries) => entries.forEach((entry) => updateNodeScrollHint(entry.target)))
+        : null;
+      const nodeContentMutationObserver = typeof MutationObserver !== "undefined"
+        ? new MutationObserver((entries) => {
+          const changedContents = new Set(entries.map((entry) => entry.target.nodeType === 1
+            ? (entry.target.matches(".node-content") ? entry.target : entry.target.closest(".node-content"))
+            : entry.target.parentElement?.closest(".node-content")).filter(Boolean));
+          changedContents.forEach(updateNodeScrollHint);
+        })
+        : null;
+      nodeContentElements.forEach((content) => {
+        content.addEventListener("scroll", () => updateNodeScrollHint(content), { passive: true });
+        content.addEventListener("load", () => updateNodeScrollHint(content), true);
+        nodeContentResizeObserver?.observe(content);
+        nodeContentMutationObserver?.observe(content, { childList: true, characterData: true, subtree: true });
+        updateNodeScrollHint(content);
+      });
 
       updateVisualViewportMetrics();
       if (window.visualViewport) {
