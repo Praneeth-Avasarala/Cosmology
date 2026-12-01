@@ -2,12 +2,22 @@
 
 Run from the repository root with ``python3 -m examples.synthetic_two_stage``.
 All data are generated in memory; this example does not download datasets.
+Run artifacts are written beneath the path configured as ``synthetic_runs``.
 """
 
-from cosmology_workflow.data.contracts import MeasurementSet, SimulationTable
+import argparse
+from pathlib import Path
+
+from cosmology_workflow.data import MeasurementSet, SimulationTable
 from cosmology_workflow.forward import SimulationSummaryEmulator
-from cosmology_workflow.inference import run_grid_inference
-from cosmology_workflow.workflows.holdout import split_simulation_runs
+from cosmology_workflow.workflows import (
+    ComponentProvenance,
+    DataSourceProvenance,
+    load_path_config,
+    RunProvenance,
+    run_grid_analysis,
+    split_simulation_runs,
+)
 
 
 def synthetic_simulations() -> SimulationTable:
@@ -24,8 +34,23 @@ def synthetic_simulations() -> SimulationTable:
     )
 
 
-def main() -> None:
+def main(config_file: str | Path | None = None) -> None:
+    paths = load_path_config(config_file)
     simulations = synthetic_simulations()
+    run_root = paths.synthetic_runs
+    parameter_grid = {"feedback_strength": tuple(i / 100 for i in range(101))}
+    source = DataSourceProvenance(
+        source_id="synthetic-example",
+        dataset="generated CAMELS-like summary table",
+        locator="in-memory:synthetic_simulations",
+        metadata={"purpose": "software demonstration only"},
+    )
+    observation_source = DataSourceProvenance(
+        source_id="synthetic-observation",
+        dataset="generated SPARC-like summary",
+        locator="in-memory:synthetic_observation",
+        metadata={"purpose": "software demonstration only; not real SPARC data"},
+    )
 
     # Stage 1: exclude a known run from emulator training, then infer its input.
     held_out = split_simulation_runs(simulations, {"run-2"})
@@ -38,10 +63,25 @@ def main() -> None:
         unit=simulations.unit,
         source="held-out synthetic simulation run",
     )
-    recovery = run_grid_inference(
+    recovery = run_grid_analysis(
         pseudo_observation,
         lambda point: (recovery_emulator.predict(point),),
-        {"feedback_strength": tuple(i / 100 for i in range(101))},
+        parameter_grid,
+        run_id="holdout-recovery",
+        provenance=RunProvenance(
+            data_sources=(source,),
+            preparation=ComponentProvenance(
+                "cosmology_workflow.workflows.holdout.split_simulation_runs",
+                configuration={"held_out_run_ids": ["run-2"]},
+            ),
+            forward_model=ComponentProvenance(
+                "cosmology_workflow.forward.SimulationSummaryEmulator",
+                configuration={"training_run_ids": list(held_out.training.run_ids)},
+            ),
+        ),
+        output_dir=run_root / "holdout-recovery",
+        metadata={"stage": "known-run recovery", "held_out_run": "run-2"},
+        workflow_configuration=paths.to_dict(),
     )
 
     # Stage 2: use all training summaries to fit a generated observation.
@@ -53,17 +93,35 @@ def main() -> None:
         unit=simulations.unit,
         source="generated SPARC-like summary (not real SPARC data)",
     )
-    observation_fit = run_grid_inference(
+    observation_fit = run_grid_analysis(
         synthetic_observation,
         lambda point: (observation_emulator.predict(point),),
-        {"feedback_strength": tuple(i / 100 for i in range(101))},
+        parameter_grid,
+        run_id="generated-observation-fit",
+        provenance=RunProvenance(
+            data_sources=(source, observation_source),
+            preparation=ComponentProvenance(
+                "examples.synthetic_two_stage.synthetic_simulations",
+                configuration={"run_ids": list(simulations.run_ids)},
+            ),
+            forward_model=ComponentProvenance(
+                "cosmology_workflow.forward.SimulationSummaryEmulator",
+                configuration={"training_run_ids": list(simulations.run_ids)},
+            ),
+        ),
+        output_dir=run_root / "generated-observation-fit",
+        metadata={"stage": "generated-observation fit"},
+        workflow_configuration=paths.to_dict(),
     )
 
     print("SYNTHETIC DEMONSTRATION ONLY")
     print(f"Holdout truth: {truth:.2f}")
-    print(f"Holdout posterior mean: {recovery.mean('feedback_strength'):.2f}")
-    print(f"Generated-observation posterior mean: {observation_fit.mean('feedback_strength'):.2f}")
+    print(f"Holdout posterior mean: {recovery.posterior.mean('feedback_strength'):.2f}")
+    print(f"Generated-observation posterior mean: {observation_fit.posterior.mean('feedback_strength'):.2f}")
+    print(f"Run records: {recovery.record_path.parent} and {observation_fit.record_path.parent}")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, help="TOML path configuration file")
+    main(parser.parse_args().config)

@@ -1,214 +1,151 @@
-# Cosmology Workflow Guide
+# Package Architecture and Extension Guide
 
-This guide explains the package's current research example, how its code is
-organized, how data moves through it, and how to adapt the same structure to
-other cosmology problems. It is intended for researchers who want to reuse
-individual pieces as well as contributors extending the package.
+This guide is a technical reference for researchers and contributors adapting
+the package. The root [README](../README.md) introduces the workflow and
+installation; the [workflow vision](../docs/WORKFLOW_VISION.md) documents its
+design intent and staged direction. This guide focuses on the interfaces and
+implementation that exist today.
 
-For the public project status and potential next steps, see [`../ROADMAP.md`](../ROADMAP.md).
-For commands to prepare data and run the current example, see [`../README.md`](../README.md).
-
-## Current problem
-
-The working example asks how CAMELS IllustrisTNG simulations compare with
-nearby disk galaxies in the SPARC sample for the relation between total
-stellar mass and dark matter mass inside the stellar half-mass radius. It
-varies the CAMELS supernova feedback parameter `A_SN1`, holding the other
-simulation settings fixed.
-
-It is a demonstration of the data-to-inference workflow, not a robust
-astrophysical measurement. The current likelihood uses three stellar-mass
-bins shared by the selected runs and SPARC. The SPARC central mass is an
-approximate spherical-equivalent estimate from rotation-curve component
-velocities. Its sample selection is stricter than the published coverage cut,
-and its covariance model is an initial approximation. The holdout recovery is
-broad and has a posterior mean offset from the known value. These results are
-useful diagnostics of the workflow, not evidence of precise parameter
-recovery.
-
-## Package structure
+## Package map
 
 ```text
-.
-├── cosmology_workflow/
-│   ├── acquisition/ source registry, preflight, and explicit source adapters
-│   ├── data/        source readers, normalized data contracts, generic CSV readers
-│   ├── forward/     simulation-backed prediction components
-│   ├── inference/   likelihoods and inference backends
-│   ├── workflows/   operations that connect data, predictions, and inference
-│   └── PROJECT_GUIDE.md
-└── data_sources/
-    ├── simulations.md
-    └── observations.md
+cosmology_workflow/
+├── acquisition/  source registry, selection plans, and retrieval adapters
+├── data/         readers and normalized scientific data models
+├── forward/      simulation-backed prediction components
+├── inference/    likelihoods and inference implementations
+└── workflows/    path loading, orchestration, and provenance records
 ```
 
-### `data/`: source formats and common data shapes
+The package-level exports are collected in each folder's `__init__.py`. Import
+those public names for normal use; source-specific modules remain available
+when an implementation detail or provider-specific option is needed.
 
-- [`data/contracts.py`](data/contracts.py) defines `MeasurementSet` and
-  `SimulationTable`, lightweight contracts for normalized observations and
-  simulation summaries.
-- [`data/camels_subfind.py`](data/camels_subfind.py) reads the CAMELS HDF5
-  catalog fields needed for the current example, converts units, applies the
-  selected-galaxy cuts, and computes binned medians.
-- [`data/sparc.py`](data/sparc.py) reads SPARC Table 1 and Table 2 and derives
-  the per-galaxy central dark matter estimate used in this example.
-- [`data/csv_sources.py`](data/csv_sources.py) reads generic, already-prepared
-  CSV tables into the common contracts.
+## Current reusable interfaces
 
-Source readers know about file formats, source column names, units, and
-source-specific selection. They should convert these into clear quantities
-before handing results to downstream components.
+### Normalized data
 
-### `acquisition/`: discover, preflight, and retrieve source files
+[`data/data_models.py`](data/data_models.py) defines the common data shapes:
 
-Data acquisition is separate from `data/` parsing. The initial layer includes
-a small source registry, storage preflight, an Astroquery/VizieR adapter for
-SPARC, and a Globus SDK adapter for selected CAMELS files. The compact source
-guides in [`../data_sources/simulations.md`](../data_sources/simulations.md)
-and [`../data_sources/observations.md`](../data_sources/observations.md) link
-to broader official documentation. The registry marks whether a source has an
-adapter or is documented only.
+- `MeasurementSet` stores an ordered observable vector, standard deviations,
+  unit, source label, and metadata. Its uncertainty representation is
+  diagonal; it does not represent a covariance matrix.
+- `SimulationTable` stores simulation parameter rows and their corresponding
+  observable values, run identifiers, unit, and metadata.
 
-Keep acquisition providers replaceable behind a small interface. Source
-selection and transfer are explicit calls; importing the package does not
-authenticate or contact a remote service. Preflight reports selected files,
-estimated storage, existing data footprint, and configured limits before a
-transfer. The initial defaults cap raw inputs at 500 MB and the working data
-footprint (`data/raw/` plus `data/processed/`) at 1 GB. Globus transfers are
-submitted to a user-selected destination collection and return a task ID;
-users handle credential-dependent Globus testing. To receive files on a local
-computer, configure that computer with Globus Connect Personal and select its
-collection as the destination. The destination path is interpreted by that
-collection; point it to the project's `data/raw/camels/` location if the
-selected files should feed the current workflow. The adapter does not set up
-Globus Connect Personal or choose a destination automatically. Retrieved
-source files remain inputs to the existing readers; acquisition does not
-parse or derive scientific quantities.
+[`data/csv_sources.py`](data/csv_sources.py) reads already-prepared CSV files
+into these models. The CAMELS and SPARC readers in `data/camels_subfind.py` and
+`data/sparc.py` understand source-specific layouts and transformations for the
+included validation workflow. New readers should translate source fields and
+units into documented quantities; research-specific cuts and derived
+observables should remain explicit in the preparation code that applies them.
 
-### `forward/`: map simulation inputs to predictions
+### Workflow composition and inference
 
-- [`forward/simulation.py`](forward/simulation.py) contains the current
-  replaceable summary interpolator. It predicts a summary statistic between
-  precomputed simulation parameter points; it does not run a cosmological
-  simulation.
+[`workflows/grid_analysis.py`](workflows/grid_analysis.py) exposes
+`run_grid_analysis`. It accepts:
 
-This is the boundary between simulation-derived summaries and quantities the
-likelihood can compare with observations. A more capable emulator can replace
-the baseline while keeping the data and likelihood interfaces stable.
+- a prepared `MeasurementSet`;
+- a forward-model callable receiving a parameter tuple and returning
+  predictions in the same order as the measurement vector;
+- an ordered mapping of parameter names to evenly spaced grid values;
+- a run ID, `RunProvenance`, and output directory.
 
-### `inference/`: compare predictions with measurements
+It delegates to [`inference/grid.py`](inference/grid.py), which evaluates a
+uniform-prior Cartesian grid using an independent diagonal Gaussian
+likelihood. The runner writes `posterior.json` and `run_record.json`. The
+record includes the measurement values and uncertainties, supplied
+provenance, parameter grid, inference implementation and settings, posterior
+summary, and posterior checksum.
 
-- [`inference/grid.py`](inference/grid.py) provides a small Gaussian grid
-  posterior for simple examples.
-- [`inference/cobaya_sparc.py`](inference/cobaya_sparc.py) implements the
-  current multibin Gaussian likelihood and a Cobaya MCMC runner.
+This is a small baseline for grid-scale analyses, not a generic inference
+backend interface. It does not accept a caller-defined likelihood, covariance,
+prior, or sampler. For those cases, implement the appropriate inference
+component and an orchestration function that records its effective settings.
 
-The likelihood consumes prepared summaries; it should not parse raw CAMELS or
-SPARC files. Priors, observable definitions, and uncertainty assumptions
-should stay explicit and be recorded with each analysis.
+### Provenance
 
-### `workflows/`: assemble reusable steps into a research run
+[`workflows/provenance.py`](workflows/provenance.py) provides
+`DataSourceProvenance`, `InputFileProvenance`, `ComponentProvenance`, and
+`RunProvenance`. The caller supplies source identities and preparation/model
+details; file size and SHA-256 are optional values. The grid runner records
+what is supplied and does not scan files or infer undocumented settings.
+Inference identity and the baseline grid settings are recorded by the runner.
 
-- [`workflows/real_data.py`](workflows/real_data.py) reads approved raw inputs
-  and creates compact, binned CSV tables plus a checksum and provenance
-  manifest in `data/processed/`.
-- [`workflows/holdout.py`](workflows/holdout.py) separates simulation runs
-  into training and held-out sets to support recovery checks.
+The real-data preparation and inference commands are source-specific paths:
+preparation writes `data_manifest.json` with source and derived-file details,
+while the inference example writes separate holdout and SPARC summary JSON
+files. Those summaries include the path-configuration record and posterior
+statistics, but they are not yet combined into the generic `run_record.json`
+schema. Use the generic grid runner or add an explicit composition layer when
+you need one comparable record across a different set of components.
 
-Workflow modules coordinate components. They should remain readable
-end-to-end recipes rather than become sources of new parsing or inference
-algorithms.
+### Paths
 
-## Current logic flow
+[`workflows/path_config.py`](workflows/path_config.py) loads the experiment
+TOML into an `ExperimentPaths` object. It resolves `project_root` relative to
+the TOML file, then resolves the data and output paths relative to that root.
+Current entry points accept `--config`; library functions receive resolved
+paths as arguments rather than reading global configuration. The default
+`configs/paths.toml` includes source-specific CAMELS and SPARC path fields as
+well as general raw, processed, and run directories.
 
-```text
-source guide -> select source/product -> preflight -> explicit acquisition
-    -> data/raw/ -> source reader -> normalized/prepared data
+### Acquisition
 
-CAMELS HDF5 catalogs
-  -> convert catalog units and select simulated galaxies
-  -> calculate M_DM(<R*,1/2>) versus M*
-  -> bin medians separately for each A_SN1 run
-                                  \
-                                   -> compare the common binned relations
-                                  /   with a Gaussian covariance model
-SPARC Table 1 + Table 2          -> Cobaya MCMC for A_SN1
-  -> inclination/radius/quality selection
-  -> estimate M* and central M_DM per galaxy
-  -> bin the observed relation and estimate its covariance
-```
+Acquisition is explicit and separate from file parsing:
 
-The process has two uses of the same simulation summaries and likelihood:
+- `acquisition/registry.py` describes known sources and adapter availability.
+- `acquisition/core.py` defines `SelectedFile` and `AcquisitionPlan`, estimates
+  storage, and validates configured limits. The defaults are 500 MB for raw
+  inputs and 1 GB for the combined raw and processed data footprint.
+- `acquisition/sparc.py` retrieves the SPARC tables through Astroquery/VizieR.
+- `acquisition/globus_camels.py` lists CAMELS collection entries, plans
+  selected-file transfers, submits them to a caller-selected destination, and
+  checks task status.
 
-1. **Holdout recovery:** leave out the known `A_SN1=0.5` run, predict its
-   binned relation from the other four runs, and use that relation as
-   pseudo-observed data. This is a check on interpolation and parameter
-   recovery for this small simulation set.
-2. **SPARC fit:** compare the simulation predictions with the observed binned
-   relation using the same likelihood and infer `A_SN1` under a uniform prior
-   over the simulated range.
+Provider packages are optional and loaded by the corresponding adapter calls.
+Importing the acquisition package does not log in, download files, or start a
+transfer. Retrieved files still need a suitable reader and preparation step
+before use in an analysis. See the [simulation](../data_sources/simulations.md)
+and [observation](../data_sources/observations.md) source guides for provider
+and dataset references.
 
-To rerun from the project root:
+## Extending the implementation
 
-```bash
-.venv/bin/python -m cosmology_workflow.workflows.real_data
-.venv/bin/python -m examples.run_real_camels_sparc
-```
+When adapting the package to another research question, use the boundary that
+matches the change:
 
-Raw source files belong in `data/raw/` and are excluded from version control.
-Derived compact tables and their provenance belong in `data/processed/`.
-Sampler chains and run-specific outputs belong under `runs/` and are ignored.
+1. **New file format or dataset:** add a focused reader under `data/` and map
+   its output to a normalized data model where that shape applies. Keep source
+   details and units explicit.
+2. **New scientific preparation:** add a named function or workflow step that
+   consumes reader output and returns prepared quantities. Record the
+   selection, transformations, and version in provenance supplied to the run.
+3. **New prediction method:** implement a callable with the parameter and
+   prediction shape expected by the consuming workflow, or define a clearer
+   interface if the use case needs more context than a parameter tuple.
+4. **New likelihood or inference method:** implement it under `inference/`
+   and provide orchestration that saves its effective configuration, outputs,
+   and provenance. The existing grid runner cannot represent arbitrary
+   covariance or sampler choices.
+5. **New source retrieval:** add a provider under `acquisition/`; keep network
+   and authentication work out of readers and module import paths. Build and
+   inspect an acquisition plan before submitting remote transfers.
 
-## Reuse this setup for another problem
+There are two end-to-end validation paths in `examples/`. The synthetic
+example exercises the reusable grid-analysis composition. The CAMELS/SPARC
+example exercises source-specific readers, preparation, and Cobaya inference.
+They show distinct implemented paths, rather than a single interchangeable
+pipeline; their commands and required inputs are summarized in
+[`examples/README.md`](../examples/README.md).
 
-Keep the same boundaries even when the scientific question changes:
+## Reference files
 
-1. **Choose matching observables.** Define the physical quantity, units,
-   sample cuts, and measurement process for simulations and observations.
-   Write down any approximations before preparing a likelihood.
-2. **Add source adapters.** Add a reader under `data/` for each new source.
-   Convert source-native columns and units into normalized quantities, and
-   preserve source paths, release details, selections, and checksums.
-   When adding automated retrieval, add a provider under the future
-   `acquisition/` layer rather than mixing downloads into the reader.
-3. **Prepare compact summaries.** Add a clearly named preparation function
-   or workflow that transforms raw catalogs into per-object and/or binned
-   tables. Keep reusable source reading separate from a problem-specific
-   summary definition when possible.
-4. **Build or choose a forward component.** Use the simulation summaries to
-   predict the selected observables over parameter space. Validate with
-   withheld simulations before fitting real data. Replace the simple
-   interpolator when the parameter dimension or accuracy requires it.
-5. **Specify the likelihood.** Match the predicted and observed data vectors,
-   include uncertainty and covariance, and keep priors explicit. Add nuisance
-   parameters or observational effects when the data require them.
-6. **Assemble a workflow.** Add an entry point under `workflows/` or `examples/`
-   that connects the readers, preparation, forward prediction, and inference.
-   Store configuration, checksums, software versions, diagnostics, and output
-   summaries with the run.
-
-Possible next applications could swap SPARC for another galaxy sample, replace
-the central-mass relation with a size–mass or stellar-mass-function summary,
-or use a different simulation suite. Each change should state whether it
-changes the data source, observable, likelihood, or inference backend. Avoid
-changing several of these simultaneously until the new path is validated.
-
-## Maintenance conventions
-
-- Keep modules focused on one layer: source parsing in `data/`, prediction in
-  `forward/`, likelihood and samplers in `inference/`, orchestration in
-  `workflows/`.
-- Prefer source-specific adapters that produce documented quantities over
-  hard-coding source details into a likelihood.
-- Keep source discovery and file transfer separate from file parsing and
-  scientific preparation. Preflight sizes, enforce storage caps, support
-  local-file inputs, and record checksums and provenance for retrieved data.
-- Keep the human-facing source guides concise and link to official service
-  documentation. Update them when adding a source or changing adapter status.
-- Preserve units, selection rules, assumptions, and provenance alongside
-  derived tables.
-- Record important scientific and architecture decisions in the project
-  plan. Update this guide when package structure, current logic flow, or the
-  recommended extension path changes.
-- Keep demonstration results clearly separated from validated scientific
-  conclusions; record known limitations where users encounter the workflow.
+- [`workflows/grid_analysis.py`](workflows/grid_analysis.py): generic grid
+  runner and output schema.
+- [`workflows/real_data.py`](workflows/real_data.py): CAMELS/SPARC data
+  preparation and data manifest.
+- [`examples/run_real_camels_sparc.py`](../examples/run_real_camels_sparc.py):
+  source-specific inference entry point and summary records.
+- [`examples/synthetic_two_stage.py`](../examples/synthetic_two_stage.py):
+  use of the generic runner with caller-supplied provenance.

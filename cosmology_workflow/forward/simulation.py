@@ -1,6 +1,6 @@
 """Lightweight interpolator over precomputed simulation summaries."""
 
-from cosmology_workflow.data.contracts import SimulationTable
+from cosmology_workflow.data.data_models import SimulationTable
 
 
 class SimulationSummaryEmulator:

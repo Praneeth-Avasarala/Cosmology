@@ -1,4 +1,4 @@
-"""Download planning and local storage preflight."""
+"""Data acquisition plans and storage-budget checks."""
 
 from dataclasses import dataclass
 from pathlib import Path
@@ -10,7 +10,7 @@ DEFAULT_WORKING_DATA_LIMIT_BYTES = 1_000 * MB
 
 
 @dataclass(frozen=True)
-class PlannedFile:
+class SelectedFile:
     source_path: str
     destination: str
     size_bytes: int | None = None
@@ -27,7 +27,7 @@ class PlannedFile:
 class AcquisitionPlan:
     source_id: str
     destination: Path
-    files: tuple[PlannedFile, ...]
+    files: tuple[SelectedFile, ...]
     estimated_bytes: int | None
     existing_raw_bytes: int
     existing_working_bytes: int
@@ -74,24 +74,37 @@ def _directory_bytes(directory: Path) -> int:
     return sum(p.stat().st_size for p in directory.rglob("*") if p.is_file())
 
 
-def data_footprint(root: str | Path) -> int:
-    """Return bytes in the raw and processed data directories beneath root."""
+def data_footprint(
+    root: str | Path,
+    *,
+    raw_data_dir: str | Path | None = None,
+    processed_data_dir: str | Path | None = None,
+) -> int:
+    """Return bytes in the configured raw and processed data directories."""
     root = Path(root)
-    return _directory_bytes(root / "data" / "raw") + _directory_bytes(root / "data" / "processed")
+    raw = Path(raw_data_dir) if raw_data_dir is not None else root / "data" / "raw"
+    processed = (
+        Path(processed_data_dir)
+        if processed_data_dir is not None
+        else root / "data" / "processed"
+    )
+    return _directory_bytes(raw) + _directory_bytes(processed)
 
 
-def preflight(
+def plan_acquisition(
     *,
     source_id: str,
-    files: Iterable[PlannedFile],
+    files: Iterable[SelectedFile],
     destination: str | Path,
     project_root: str | Path,
     estimated_bytes: int | None = None,
     raw_limit_bytes: int = DEFAULT_RAW_LIMIT_BYTES,
     working_limit_bytes: int = DEFAULT_WORKING_DATA_LIMIT_BYTES,
+    raw_data_dir: str | Path | None = None,
+    processed_data_dir: str | Path | None = None,
     notes: Iterable[str] = (),
 ) -> AcquisitionPlan:
-    """Build a plan without network access; unknown file sizes stay explicit."""
+    """Build a data acquisition plan without network access."""
     selected = tuple(files)
     if not source_id.strip():
         raise ValueError("source_id must be non-empty")
@@ -103,8 +116,14 @@ def preflight(
     if estimated_bytes is None and all(size is not None for size in known_sizes):
         estimated_bytes = sum(size for size in known_sizes if size is not None)
     project_root = Path(project_root)
-    existing_raw = _directory_bytes(project_root / "data" / "raw")
-    existing_working = existing_raw + _directory_bytes(project_root / "data" / "processed")
+    raw_root = Path(raw_data_dir) if raw_data_dir is not None else project_root / "data" / "raw"
+    processed_root = (
+        Path(processed_data_dir)
+        if processed_data_dir is not None
+        else project_root / "data" / "processed"
+    )
+    existing_raw = _directory_bytes(raw_root)
+    existing_working = existing_raw + _directory_bytes(processed_root)
     return AcquisitionPlan(
         source_id=source_id,
         destination=Path(destination),
@@ -118,7 +137,7 @@ def preflight(
     )
 
 
-def require_within_limits(plan: AcquisitionPlan) -> None:
+def validate_storage_budget(plan: AcquisitionPlan) -> None:
     """Reject unknown or over-budget plans before a provider starts transfer."""
     if plan.estimated_bytes is None:
         raise ValueError("download size is unknown; narrow the request or supply a size estimate")

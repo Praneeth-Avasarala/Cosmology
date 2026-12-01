@@ -8,7 +8,12 @@ from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Any, Iterable
 
-from .core import AcquisitionPlan, PlannedFile, preflight, require_within_limits
+from .core import (
+    AcquisitionPlan,
+    SelectedFile,
+    plan_acquisition,
+    validate_storage_budget,
+)
 
 CAMELS_COLLECTION_ID = "58bdcd24-6590-11ec-9b60-f9dfb1abb183"
 
@@ -51,8 +56,10 @@ def list_camels(path: str = "/", *, client_id: str | None = None) -> tuple[Camel
 def plan_camels_transfer(
     files: Iterable[CamelsRemoteFile], *, project_root: str,
     destination: str | None = None,
+    raw_data_dir: str | Path | None = None,
+    processed_data_dir: str | Path | None = None,
 ) -> AcquisitionPlan:
-    """Create a storage preflight from selected files returned by ``list_camels``."""
+    """Plan storage for selected files returned by ``list_camels``."""
     selected = tuple(file for file in files if not file.is_directory)
     if not selected:
         raise ValueError("select at least one CAMELS file; directories are not transferred implicitly")
@@ -61,14 +68,16 @@ def plan_camels_transfer(
         raise ValueError("selected CAMELS files share a basename; select them separately to avoid overwriting")
     root = PurePosixPath(destination or "~/data/raw/camels")
     planned = tuple(
-        PlannedFile(file.path, str(root / PurePosixPath(file.path).name), file.size_bytes)
+        SelectedFile(file.path, str(root / PurePosixPath(file.path).name), file.size_bytes)
         for file in selected
     )
-    return preflight(
+    return plan_acquisition(
         source_id="camels",
         files=planned,
         destination=destination or "~/data/raw/camels",
         project_root=project_root,
+        raw_data_dir=raw_data_dir,
+        processed_data_dir=processed_data_dir,
         notes=("Only explicitly selected files are transferred; directory recursion is disabled.",),
     )
 
@@ -76,6 +85,8 @@ def plan_camels_transfer(
 def submit_camels_transfer(
     files: Iterable[CamelsRemoteFile], *, destination_collection_id: str,
     destination_path: str, project_root: str, client_id: str | None = None,
+    raw_data_dir: str | Path | None = None,
+    processed_data_dir: str | Path | None = None,
 ) -> dict[str, object]:
     """Submit selected CAMELS files to a user-owned Globus collection.
 
@@ -86,8 +97,14 @@ def submit_camels_transfer(
     if not destination_collection_id.strip() or not destination_path.strip():
         raise ValueError("destination_collection_id and destination_path are required")
     selected = tuple(file for file in files if not file.is_directory)
-    plan = plan_camels_transfer(selected, project_root=project_root, destination=destination_path)
-    require_within_limits(plan)
+    plan = plan_camels_transfer(
+        selected,
+        project_root=project_root,
+        destination=destination_path,
+        raw_data_dir=raw_data_dir,
+        processed_data_dir=processed_data_dir,
+    )
+    validate_storage_budget(plan)
     client = _transfer_client(client_id)
     try:
         import globus_sdk
@@ -108,7 +125,7 @@ def submit_camels_transfer(
         "selected_files": [file.path for file in selected],
         "task_id": response["task_id"],
         "submitted": True,
-        "preflight": plan.summary(),
+        "acquisition_plan": plan.summary(),
     }
 
 

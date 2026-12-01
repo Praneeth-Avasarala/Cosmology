@@ -5,7 +5,7 @@ from itertools import product
 from math import exp, isclose, isfinite, log, pi
 from typing import Callable, Mapping, Sequence
 
-from cosmology_workflow.data.contracts import MeasurementSet
+from cosmology_workflow.data.data_models import MeasurementSet
 
 
 ForwardModel = Callable[[tuple[float, ...]], Sequence[float]]

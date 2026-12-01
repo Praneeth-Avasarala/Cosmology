@@ -1,0 +1,11 @@
+# Copy this file for a separate experiment, then pass its path with --config.
+# project_root is relative to this file; other relative paths are rooted there.
+
+[paths]
+project_root = ".."
+raw_data = "data/raw"
+camels_catalogs = "data/raw/camels/illustrisTNG_1P"
+sparc_tables = "data/raw/sparc"
+processed_data = "data/processed"
+real_data_runs = "runs/camels_sparc"
+synthetic_runs = "runs/synthetic_two_stage"

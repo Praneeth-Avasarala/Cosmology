@@ -67,6 +67,7 @@ def run_cobaya(likelihood: RelationLikelihood, output_prefix: str | Path, *, max
     # reproducible and writable beside the run outputs instead of relying on
     # machine-global home-directory state.
     output_prefix = Path(output_prefix).resolve()
+    output_prefix.parent.mkdir(parents=True, exist_ok=True)
     config_home = output_prefix.parent / ".config"
     config_home.mkdir(parents=True, exist_ok=True)
     os.environ.setdefault("XDG_CONFIG_HOME", str(config_home))

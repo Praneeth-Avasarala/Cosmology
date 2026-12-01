@@ -8,7 +8,7 @@ selected releases and observable definitions are fixed.
 import csv
 from pathlib import Path
 
-from .contracts import MeasurementSet, SimulationTable
+from .data_models import MeasurementSet, SimulationTable
 
 
 def read_measurements_csv(

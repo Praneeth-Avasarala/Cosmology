@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import json
 from pathlib import Path
+from typing import Mapping
 
 import numpy as np
 
@@ -15,6 +17,7 @@ from cosmology_workflow.data.camels_subfind import (
     select_tng_galaxies,
 )
 from cosmology_workflow.data.sparc import derive_sparc_central_dm, read_sparc_tables
+from cosmology_workflow.workflows import load_path_config
 
 
 PARAMETERS = {
@@ -35,9 +38,22 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def build(raw_dir: Path, output_dir: Path) -> dict:
+def build(
+    raw_dir: Path,
+    output_dir: Path,
+    *,
+    camels_catalog_dir: Path | None = None,
+    sparc_dir: Path | None = None,
+    path_configuration: Mapping[str, object] | None = None,
+) -> dict:
+    raw_dir = Path(raw_dir)
+    camels_catalog_dir = (
+        Path(camels_catalog_dir)
+        if camels_catalog_dir is not None
+        else raw_dir / "camels" / "illustrisTNG_1P"
+    )
+    sparc_dir = Path(sparc_dir) if sparc_dir is not None else raw_dir / "sparc"
     output_dir.mkdir(parents=True, exist_ok=True)
-    sparc_dir = raw_dir / "sparc"
     sparc_table1 = _first_existing(
         sparc_dir / "SPARC_Lelli2016c.mrt", sparc_dir / "table1.csv"
     )
@@ -88,7 +104,7 @@ def build(raw_dir: Path, output_dir: Path) -> dict:
         writer.writeheader()
         writer.writerows(binned_obs)
 
-    camels_dir = raw_dir / "camels" / "illustrisTNG_1P"
+    camels_dir = camels_catalog_dir
     summaries: list[dict] = []
     sample_sizes: dict[str, int] = {}
     for filename, a_sn1 in PARAMETERS.items():
@@ -114,9 +130,14 @@ def build(raw_dir: Path, output_dir: Path) -> dict:
         writer.writeheader()
         writer.writerows(summaries)
 
-    raw_files = sorted(p for p in raw_dir.rglob("*") if p.is_file())
+    raw_roots = {raw_dir, camels_catalog_dir, sparc_dir}
+    raw_files = sorted({
+        path for root in raw_roots if root.exists()
+        for path in root.rglob("*") if path.is_file()
+    })
     manifest = {
         "created_by": "cosmology_workflow.workflows.real_data",
+        "path_configuration": dict(path_configuration or {}),
         "source_urls": {
             "camels_catalog_mirror": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/",
             "camels_documentation": "https://camels.readthedocs.io/en/latest/organization.html",
@@ -158,7 +179,19 @@ def _first_existing(*paths: Path) -> Path:
     raise FileNotFoundError(f"Required source table was not found; expected one of: {expected}")
 
 
-if __name__ == "__main__":
-    project = Path(__file__).resolve().parents[2]
-    result = build(project / "data" / "raw", project / "data" / "processed")
+def main(config_file: str | Path | None = None) -> None:
+    paths = load_path_config(config_file)
+    result = build(
+        paths.raw_data,
+        paths.processed_data,
+        camels_catalog_dir=paths.camels_catalogs,
+        sparc_dir=paths.sparc_tables,
+        path_configuration=paths.to_dict(),
+    )
     print(json.dumps({k: result[k] for k in ("n_sparc_derived", "camels_selected_counts")}, indent=2))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, help="TOML path configuration file")
+    main(parser.parse_args().config)

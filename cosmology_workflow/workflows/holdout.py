@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from cosmology_workflow.data.contracts import SimulationTable
+from cosmology_workflow.data.data_models import SimulationTable
 
 
 @dataclass(frozen=True)

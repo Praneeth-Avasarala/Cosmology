@@ -8,7 +8,12 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .core import AcquisitionPlan, PlannedFile, preflight, require_within_limits
+from .core import (
+    AcquisitionPlan,
+    SelectedFile,
+    plan_acquisition,
+    validate_storage_budget,
+)
 
 SPARC_CATALOG = "J/AJ/152/157"
 SPARC_TABLES = ("J/AJ/152/157/table1", "J/AJ/152/157/table2")
@@ -18,16 +23,23 @@ SPARC_URL = "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/152/157"
 def plan_sparc_download(
     *, project_root: str | Path, destination: str | Path | None = None,
     max_bytes: int = 20 * 1024 * 1024,
+    raw_data_dir: str | Path | None = None,
+    processed_data_dir: str | Path | None = None,
 ) -> AcquisitionPlan:
     """Build a bounded SPARC table request; VizieR's response size is unknown."""
     root = Path(project_root)
     target = Path(destination) if destination is not None else root / "data" / "raw" / "sparc"
-    return preflight(
+    return plan_acquisition(
         source_id="sparc",
-        files=tuple(PlannedFile(table, table.rsplit("/", 1)[-1] + ".csv") for table in SPARC_TABLES),
+        files=tuple(
+            SelectedFile(table, table.rsplit("/", 1)[-1] + ".csv")
+            for table in SPARC_TABLES
+        ),
         destination=target,
         project_root=root,
         estimated_bytes=max_bytes + 4096,
+        raw_data_dir=raw_data_dir,
+        processed_data_dir=processed_data_dir,
         notes=("VizieR query is limited to the two SPARC tables; the estimate reserves 4 KiB for the manifest and actual table output is checked before staging.",),
     )
 
@@ -36,6 +48,8 @@ def download_sparc(
     *, project_root: str | Path, destination: str | Path | None = None,
     max_bytes: int = 20 * 1024 * 1024, row_limit: int = -1,
     vizier_server: str = "vizier.cfa.harvard.edu",
+    raw_data_dir: str | Path | None = None,
+    processed_data_dir: str | Path | None = None,
 ) -> dict[str, object]:
     """Retrieve SPARC tables and save CSV plus a SHA-256 provenance manifest.
 
@@ -45,9 +59,13 @@ def download_sparc(
     if max_bytes <= 0 or row_limit == 0 or row_limit < -1:
         raise ValueError("max_bytes must be positive and row_limit must be -1 or positive")
     plan = plan_sparc_download(
-        project_root=project_root, destination=destination, max_bytes=max_bytes
+        project_root=project_root,
+        destination=destination,
+        max_bytes=max_bytes,
+        raw_data_dir=raw_data_dir,
+        processed_data_dir=processed_data_dir,
     )
-    require_within_limits(plan)
+    validate_storage_budget(plan)
     try:
         from astroquery.vizier import Vizier
     except ImportError as exc:

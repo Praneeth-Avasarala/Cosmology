@@ -1,6 +1,6 @@
-"""Data contracts and lightweight readers."""
+"""Scientific data models and lightweight readers."""
 
-from .contracts import MeasurementSet, SimulationTable
+from .data_models import MeasurementSet, SimulationTable
 from .csv_sources import read_measurements_csv, read_simulation_csv
 
 __all__ = [

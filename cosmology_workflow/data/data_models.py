@@ -1,4 +1,4 @@
-"""Explicit, dependency-light contracts for tabular scientific data."""
+"""Lightweight data models for tabular scientific measurements and summaries."""
 
 from dataclasses import dataclass, field
 from math import isfinite
@@ -10,9 +10,9 @@ class MeasurementSet:
     """Observed values with standard deviations and provenance metadata.
 
     ``values`` and ``standard_deviations`` refer to the same ordered
-    observable vector. This first contract represents diagonal Gaussian
+    observable vector. This initial model represents diagonal Gaussian
     uncertainties only; correlated measurements need an explicit covariance
-    contract before they can be passed to a likelihood.
+    model before they can be passed to a likelihood.
     """
 
     observable: str

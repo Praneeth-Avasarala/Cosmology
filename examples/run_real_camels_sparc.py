@@ -2,16 +2,18 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
 from cosmology_workflow.inference.cobaya_sparc import RelationLikelihood, run_cobaya
+from cosmology_workflow.workflows import load_path_config
 
 
-def main() -> None:
-    root = Path(__file__).resolve().parents[1]
-    processed = root / "data" / "processed"
-    runs = root / "runs" / "camels_sparc"
+def main(config_file: str | Path | None = None) -> None:
+    paths = load_path_config(config_file)
+    processed = paths.processed_data
+    runs = paths.real_data_runs
     runs.mkdir(parents=True, exist_ok=True)
     simulations = processed / "camels_binned_summary.csv"
     observations = processed / "sparc_binned_summary.csv"
@@ -23,6 +25,7 @@ def main() -> None:
     recovery_q16, recovery_q84 = (float(v) for v in samples["A_SN1"].quantile([0.16, 0.84]))
     print(f"Holdout A_SN1=0.5; posterior mean={recovery_mean:.3f}; 16-84%=[{recovery_q16:.3f}, {recovery_q84:.3f}]")
     holdout_report = {
+        "path_configuration": paths.to_dict(),
         "held_out_A_SN1": 0.5,
         "training_A_SN1": recovery.a_values.tolist(),
         "common_log_stellar_mass_bins": recovery.bins.tolist(),
@@ -40,6 +43,7 @@ def main() -> None:
     mean = float(samples["A_SN1"].mean())
     q16, q84 = (float(v) for v in samples["A_SN1"].quantile([0.16, 0.84]))
     report = {
+        "path_configuration": paths.to_dict(),
         "common_log_stellar_mass_bins": fit.bins.tolist(),
         "observation_log_dm_mass_medians": fit.obs_values.tolist(),
         "observation_covariance_dex2": fit.covariance.tolist(),
@@ -54,4 +58,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, help="TOML path configuration file")
+    main(parser.parse_args().config)
