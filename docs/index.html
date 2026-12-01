@@ -2915,7 +2915,9 @@
           <summary class="list-summary">This stage shapes the raw inputs into learnable signals and often provides the largest performance gains:</summary>
           <ul><li><strong>Curation &amp; preprocessing:</strong> Cleaning noisy labels, removing duplicates, handling missing values, and normalizing scales.</li><li><strong>Representation &amp; tokenization:</strong> Converting raw modalities into tensors—such as subword tokenization for text, patching for vision, or extracting stationary features for time series.</li><li><strong>Data augmentation:</strong> Applying domain-specific transformations (e.g., cropping, masking, mixup) to build invariances directly into the training distribution.</li></ul>
         </details>
-      </li></ul><ol><li class="list-item-collapsible">
+      </li></ul>
+        </details>
+      </li><li class="list-item-collapsible">
         <details class="list-fold" open>
           <summary class="list-summary">Architecture Engineering</summary>
           <ul><li class="list-item-collapsible">
@@ -2974,8 +2976,6 @@
           <ul><li><strong>Inference optimization:</strong> Quantization (INT8/INT4), pruning, KV-cache management, and speculative decoding to meet latency and memory budgets.</li><li><strong>Monitoring &amp; feedback loops:</strong> Tracking distribution drift, calibration decay, and edge-case failures in production to feed new data back into <strong>Stage 2</strong>.</li></ul>
         </details>
       </li></ul>
-        </details>
-      </li></ol>
         </details>
       </li></ol>
 <hr></details>
