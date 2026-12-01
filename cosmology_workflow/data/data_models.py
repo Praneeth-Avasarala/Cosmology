@@ -1,18 +1,18 @@
 """Lightweight data models for tabular scientific measurements and summaries."""
 
 from dataclasses import dataclass, field
-from math import isfinite
+from math import isclose, isfinite
 from typing import Mapping
 
 
 @dataclass(frozen=True)
 class MeasurementSet:
-    """Observed values with standard deviations and provenance metadata.
+    """Observed values with uncertainties and provenance metadata.
 
     ``values`` and ``standard_deviations`` refer to the same ordered
-    observable vector. This initial model represents diagonal Gaussian
-    uncertainties only; correlated measurements need an explicit covariance
-    model before they can be passed to a likelihood.
+    observable vector. ``covariance`` optionally supplies the full covariance
+    matrix for correlated Gaussian measurements. When supplied, its diagonal
+    must agree with the squared standard deviations.
     """
 
     observable: str
@@ -21,6 +21,7 @@ class MeasurementSet:
     unit: str
     source: str
     metadata: Mapping[str, str] = field(default_factory=dict)
+    covariance: tuple[tuple[float, ...], ...] | None = None
 
     def __post_init__(self) -> None:
         if not self.observable.strip():
@@ -35,6 +36,32 @@ class MeasurementSet:
             raise ValueError("standard deviations must be finite")
         if any(sigma <= 0 for sigma in self.standard_deviations):
             raise ValueError("all standard deviations must be positive")
+        if self.covariance is not None:
+            n_values = len(self.values)
+            if len(self.covariance) != n_values or any(
+                len(row) != n_values for row in self.covariance
+            ):
+                raise ValueError("covariance must be a square matrix matching values")
+            if any(not isfinite(value) for row in self.covariance for value in row):
+                raise ValueError("covariance entries must be finite")
+            for i in range(n_values):
+                if not isclose(
+                    self.covariance[i][i],
+                    self.standard_deviations[i] ** 2,
+                    rel_tol=1e-8,
+                    abs_tol=1e-12,
+                ):
+                    raise ValueError(
+                        "covariance diagonal must match squared standard_deviations"
+                    )
+                for j in range(i):
+                    if not isclose(
+                        self.covariance[i][j],
+                        self.covariance[j][i],
+                        rel_tol=1e-8,
+                        abs_tol=1e-12,
+                    ):
+                        raise ValueError("covariance must be symmetric")
         if not self.unit.strip() or not self.source.strip():
             raise ValueError("unit and source must be non-empty")
 

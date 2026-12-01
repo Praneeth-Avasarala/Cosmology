@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 from itertools import product
-from math import exp, isclose, isfinite, log, pi
+from math import exp, isclose, isfinite, log, pi, sqrt
 from typing import Callable, Mapping, Sequence
 
 from cosmology_workflow.data.data_models import MeasurementSet
@@ -32,11 +32,13 @@ def run_grid_inference(
     forward_model: ForwardModel,
     parameter_grid: Mapping[str, Sequence[float]],
 ) -> GridPosterior:
-    """Evaluate a uniform-prior Cartesian grid with diagonal Gaussian errors.
+    """Evaluate a uniform-prior Cartesian grid with Gaussian errors.
 
     Grid axes must be evenly spaced, corresponding to a uniform prior with
-    equal quadrature weights. This is intended for small examples and
-    recovery checks, not as a substitute for a production sampler.
+    equal quadrature weights. A supplied measurement covariance is used for a
+    multivariate Gaussian likelihood; otherwise standard deviations define
+    independent diagonal errors. This is intended for small grids, not as a
+    substitute for a production sampler.
     """
     names = tuple(parameter_grid)
     axes = tuple(tuple(parameter_grid[name]) for name in names)
@@ -51,19 +53,34 @@ def run_grid_inference(
             steps = [right - left for left, right in zip(axis, axis[1:])]
             if any(not isclose(step, steps[0], rel_tol=1e-8, abs_tol=1e-12) for step in steps[1:]):
                 raise ValueError(f"grid for {name} must be evenly spaced")
+    n_values = len(measurements.values)
+    covariance = measurements.covariance or tuple(
+        tuple(
+            measurements.standard_deviations[i] ** 2 if i == j else 0.0
+            for j in range(n_values)
+        )
+        for i in range(n_values)
+    )
+    cholesky = _cholesky_factor(covariance)
+    log_determinant_half = sum(log(cholesky[i][i]) for i in range(n_values))
+
     points = tuple(tuple(point) for point in product(*axes))
     log_likelihoods: list[float] = []
     for point in points:
         predictions = tuple(forward_model(point))
-        if len(predictions) != len(measurements.values):
+        if len(predictions) != n_values:
             raise ValueError("forward model output length must match measurements")
-        log_likelihoods.append(sum(
-            -0.5 * ((observed - predicted) / sigma) ** 2
-            - log(sigma * (2 * pi) ** 0.5)
-            for observed, predicted, sigma in zip(
-                measurements.values, predictions, measurements.standard_deviations
-            )
-        ))
+        residual = tuple(
+            observed - predicted
+            for observed, predicted in zip(measurements.values, predictions)
+        )
+        whitened = _solve_lower_triangular(cholesky, residual)
+        chi_squared = sum(value * value for value in whitened)
+        log_likelihoods.append(
+            -0.5 * chi_squared
+            - log_determinant_half
+            - 0.5 * n_values * log(2 * pi)
+        )
     peak = max(log_likelihoods)
     unnormalized = [exp(value - peak) for value in log_likelihoods]
     normalization = sum(unnormalized)
@@ -73,3 +90,35 @@ def run_grid_inference(
         log_likelihoods=tuple(log_likelihoods),
         probabilities=tuple(value / normalization for value in unnormalized),
     )
+
+
+def _cholesky_factor(
+    covariance: Sequence[Sequence[float]],
+) -> tuple[tuple[float, ...], ...]:
+    """Factor a symmetric positive-definite matrix without extra dependencies."""
+    n = len(covariance)
+    lower = [[0.0] * n for _ in range(n)]
+    for i in range(n):
+        for j in range(i + 1):
+            remainder = covariance[i][j] - sum(
+                lower[i][k] * lower[j][k] for k in range(j)
+            )
+            if i == j:
+                if remainder <= 0.0:
+                    raise ValueError("measurement covariance must be positive definite")
+                lower[i][j] = sqrt(remainder)
+            else:
+                lower[i][j] = remainder / lower[j][j]
+    return tuple(tuple(row) for row in lower)
+
+
+def _solve_lower_triangular(
+    lower: Sequence[Sequence[float]],
+    vector: Sequence[float],
+) -> tuple[float, ...]:
+    """Return the solution to ``lower @ solution = vector``."""
+    solution: list[float] = []
+    for i, value in enumerate(vector):
+        remainder = value - sum(lower[i][j] * solution[j] for j in range(i))
+        solution.append(remainder / lower[i][i])
+    return tuple(solution)

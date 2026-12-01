@@ -39,8 +39,9 @@ from the reusable library components.
 [`data/data_models.py`](data/data_models.py) defines the common data shapes:
 
 - `MeasurementSet` stores an ordered observable vector, standard deviations,
-  unit, source label, and metadata. Its uncertainty representation is
-  diagonal; it does not represent a covariance matrix.
+  unit, source label, and metadata. An optional covariance matrix represents
+  correlations between measurements; its diagonal must match the squared
+  standard deviations.
 - `SimulationTable` stores simulation parameter rows and their corresponding
   observable values, run identifiers, unit, and metadata.
 
@@ -50,6 +51,30 @@ into these models. The CAMELS and SPARC readers in `data/camels_subfind.py` and
 included validation workflow. New readers should translate source fields and
 units into documented quantities; research-specific cuts and derived
 observables should remain explicit in the preparation code that applies them.
+
+For example, an LSS power-spectrum vector can carry correlations between
+`k`-bins directly in its measurement model:
+
+```python
+from cosmology_workflow.data import MeasurementSet
+
+power_spectrum = MeasurementSet(
+    observable="P(k)",
+    values=(10.0, 6.0, 3.0),
+    standard_deviations=(2.0, 1.5, 1.0),
+    covariance=(
+        (4.0, 0.8, 0.2),
+        (0.8, 2.25, 0.3),
+        (0.2, 0.3, 1.0),
+    ),
+    unit="illustrative units",
+    source="prepared P(k) measurements",
+    metadata={"k_bin_order": "low to high k"},
+)
+```
+
+The numbers are illustrative. Supply the covariance estimated for the actual
+data and keep its row/column order aligned with the measurement vector.
 
 ### Workflow composition and inference
 
@@ -63,16 +88,29 @@ observables should remain explicit in the preparation code that applies them.
 - a run ID, `RunProvenance`, and output directory.
 
 It delegates to [`inference/grid.py`](inference/grid.py), which evaluates a
-uniform-prior Cartesian grid using an independent diagonal Gaussian
-likelihood. The runner writes `posterior.json` and `run_record.json`. The
+uniform-prior Cartesian grid using either an independent diagonal Gaussian
+likelihood or a multivariate Gaussian likelihood with the supplied covariance.
+The covariance must be symmetric and positive definite; it is treated as fixed
+and known. The runner writes `posterior.json` and `run_record.json`. The
 record includes the measurement values and uncertainties, supplied
 provenance, parameter grid, inference implementation and settings, posterior
 summary, and posterior checksum.
 
-This is a small baseline for grid-scale analyses, not a generic inference
-backend interface. It does not accept a caller-defined likelihood, covariance,
-prior, or sampler. For those cases, implement the appropriate inference
-component and an orchestration function that records its effective settings.
+The runner implements one specific inference method: it evaluates an evenly
+spaced Cartesian parameter grid with a uniform prior and a Gaussian likelihood.
+It uses the supplied covariance as fixed and known; it does not model
+parameter-dependent covariance. This is useful for compact parameter spaces
+where direct grid evaluation is practical, but it is not a general inference
+backend. It does not provide a custom likelihood, prior, or sampler. To use
+those methods, implement an inference component and call it from a runnable
+workflow that records its effective settings and outputs.
+
+For an LSS power spectrum, align the `P(k)` values, standard deviations, and
+covariance rows and columns in the same `k`-bin order. If the covariance comes
+from mocks, record the mock set and estimator in metadata or preparation
+provenance. Apply any finite-mock correction or regularization appropriate to
+the analysis before passing the matrix; the runner does not estimate or adjust
+the covariance.
 
 ### Provenance
 
@@ -81,7 +119,8 @@ component and an orchestration function that records its effective settings.
 `RunProvenance`. The caller supplies source identities and preparation/model
 details; file size and SHA-256 are optional values. The grid runner records
 what is supplied and does not scan files or infer undocumented settings.
-Inference identity and the baseline grid settings are recorded by the runner.
+Inference identity and the selected diagonal or full-covariance Gaussian
+likelihood are recorded by the runner.
 
 The real-data preparation and inference commands are source-specific paths:
 preparation writes `data_manifest.json` with source and derived-file details,
