@@ -5908,13 +5908,13 @@
         cancelCanvasPan();
         const startNode = initialStartNodeId ? document.getElementById("node-" + initialStartNodeId) : null;
         if (startNode) {
-          currentScale = 0.5;
+          currentScale = 0.35;
           setCssProps(canvas, { transform: "scale(" + currentScale + ")" });
           drawEdges();
           const left = parseFloat(startNode.getAttribute("data-canvas-left") || "0");
           const top = parseFloat(startNode.getAttribute("data-canvas-top") || "0");
           const width = parseFloat(startNode.getAttribute("data-canvas-width") || "0");
-          scrollViewportToCanvasPosition(left + width / 2, top, 0.5, 0.65, "auto");
+          scrollViewportToCanvasPosition(left + width / 2, top, 0.5, 0.5, "auto");
           return;
         }
         const fitBounds = getFitNodeBounds();
