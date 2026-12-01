@@ -4,7 +4,20 @@
 
 Cosmological research moves through an iterative loop:
 
-Observe → Hypothesize or theorize → Generate predictions or mock observations → Compare with real observations → Infer → Design the next experiment → Observe
+```text
+Observe
+  ↓
+Hypothesize / Theorize
+  ↓
+Generate predictions / mock observations
+  ↓
+Compare with real observations
+  ↓
+Infer
+  ↓
+Design the next experiment
+  └────────────────────────────────────→ Observe
+```
 
 This project is motivated by making that loop easier to carry out and compare across experiments. It provides reusable workflow components for connecting data, preparation, predictions, inference, and run records, so researchers can change their scientific choices and understand how those choices affect results. The framework supports the research process; researchers define and validate the science.
 
