@@ -11,7 +11,7 @@ from typing import Callable, Mapping, Sequence
 
 from cosmology_workflow.data.data_models import MeasurementSet
 from cosmology_workflow.inference.grid import GridPosterior, run_grid_inference
-from cosmology_workflow.workflows.provenance import RunProvenance
+from cosmology_workflow.provenance import RunProvenance
 
 
 ForwardModel = Callable[[tuple[float, ...]], Sequence[float]]

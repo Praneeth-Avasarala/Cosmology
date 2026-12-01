@@ -1,6 +1,6 @@
 """Run a tiny synthetic holdout-recovery and observation-fit workflow.
 
-Run from the repository root with ``python3 -m examples.synthetic_two_stage``.
+Run from the repository root with ``python -m workflows.synthetic_demo``.
 All data are generated in memory; this example does not download datasets.
 Run artifacts are written beneath the path configured as ``synthetic_runs``.
 """
@@ -10,7 +10,7 @@ from pathlib import Path
 
 from cosmology_workflow.data import MeasurementSet, SimulationTable
 from cosmology_workflow.forward import SimulationSummaryEmulator
-from cosmology_workflow.workflows import (
+from cosmology_workflow import (
     ComponentProvenance,
     DataSourceProvenance,
     load_path_config,
@@ -71,7 +71,7 @@ def main(config_file: str | Path | None = None) -> None:
         provenance=RunProvenance(
             data_sources=(source,),
             preparation=ComponentProvenance(
-                "cosmology_workflow.workflows.holdout.split_simulation_runs",
+                "cosmology_workflow.holdout.split_simulation_runs",
                 configuration={"held_out_run_ids": ["run-2"]},
             ),
             forward_model=ComponentProvenance(
@@ -101,7 +101,7 @@ def main(config_file: str | Path | None = None) -> None:
         provenance=RunProvenance(
             data_sources=(source, observation_source),
             preparation=ComponentProvenance(
-                "examples.synthetic_two_stage.synthetic_simulations",
+                "workflows.synthetic_demo.synthetic_simulations",
                 configuration={"run_ids": list(simulations.run_ids)},
             ),
             forward_model=ComponentProvenance(

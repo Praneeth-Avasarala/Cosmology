@@ -42,7 +42,7 @@ experiment paths and settings
 
 ## Start a workflow
 
-Install the package in editable mode from this repository. The `real-data`
+From the repository root, install the package in editable mode. The `real-data`
 extra installs the numerical and inference dependencies used by the current
 components; data files and optional acquisition clients are separate.
 
@@ -58,7 +58,7 @@ placeholder values and callable with those for your analysis.
 
 ```python
 from cosmology_workflow.data import MeasurementSet
-from cosmology_workflow.workflows import (
+from cosmology_workflow import (
     ComponentProvenance,
     DataSourceProvenance,
     RunProvenance,
@@ -98,7 +98,7 @@ The output directory contains `posterior.json` and `run_record.json`. The run
 record captures the normalized measurement vector, supplied source and
 preparation provenance, forward-model details, inference settings, parameter
 grid, result summary, and posterior checksum. See the
-[`workflows` package guide](cosmology_workflow/PROJECT_GUIDE.md) for the
+[`package architecture guide`](cosmology_workflow/PROJECT_GUIDE.md) for the
 component boundaries and extension points.
 
 ## Organize experiment paths
@@ -116,10 +116,11 @@ and conclusions are specific to those demonstrations; they are not required
 parts of another researcher's workflow.
 
 - Run the synthetic workflow without astronomy data:
-  `.venv/bin/python -m examples.synthetic_two_stage`
-- Run the CAMELS/SPARC preparation and inference example after obtaining its
-  inputs: see [example setup and data sources](examples/README.md),
-  [simulation sources](data_sources/simulations.md), and
+  `.venv/bin/python -m workflows.synthetic_demo`
+- Run CAMELS/SPARC preparation and inference after obtaining its inputs:
+  `.venv/bin/python -m workflows.prepare_camels_sparc --config configs/paths.toml`
+  followed by `.venv/bin/python -m workflows.run_camels_sparc --config configs/paths.toml`.
+  See the [simulation sources](data_sources/simulations.md) and
   [observation sources](data_sources/observations.md).
 
 ## Package map
@@ -128,7 +129,8 @@ parts of another researcher's workflow.
 - `data/`: source readers and normalized data models.
 - `forward/`: replaceable prediction components.
 - `inference/`: likelihood and inference implementations.
-- `workflows/`: composition, path configuration, and run provenance.
+- `workflows/`: runnable research pipelines; shared workflow helpers are
+  modules in `cosmology_workflow/`.
 
 The package is designed to grow from concrete use cases. Add or replace the
 component that matches your research need, keep assumptions explicit, and

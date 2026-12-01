@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Mapping
 
 
-_DEFAULT_CONFIG = Path(__file__).resolve().parents[2] / "configs" / "paths.toml"
+_DEFAULT_CONFIG = Path(__file__).resolve().parents[1] / "configs" / "paths.toml"
 _PATH_KEYS = (
     "raw_data",
     "camels_catalogs",

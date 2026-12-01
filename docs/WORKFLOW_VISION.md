@@ -76,7 +76,7 @@ preparation components; the workflow must not guess scientific provenance.
 Source releases, software versions, and file checksums are recorded when the
 caller supplies them; the runner does not scan arbitrary source paths or infer
 preparation settings.
-Refactor `examples/synthetic_two_stage.py` to use the shared runner for both
+Refactor the synthetic demonstration to use the shared runner for both
 stages, supplying distinct provenance records where their preparation or
 model differs.
 
@@ -98,11 +98,11 @@ receive paths as arguments rather than importing a global path singleton.
    results across runs.
 2. Add a configuration layer for source readers and preparation functions so
    a local-input workflow can be assembled without editing a central runner.
-3. Adapt the CAMELS/SPARC example to the shared composition and run-record
+3. Adapt the CAMELS/SPARC workflow to the shared composition and run-record
    conventions while keeping its domain-specific preparation explicit.
 4. Demonstrate replacement of a source/preparation component and an inference
-   backend in a second small example. Add a reusable backend interface only
-   when the examples show the concrete common needs.
+   backend in a second small workflow. Add a reusable backend interface only
+   when the workflows show the concrete common needs.
 5. Add optional caching, resume behavior, parallel execution, and remote job
    support only when a real workflow requires them.
 

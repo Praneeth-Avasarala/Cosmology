@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from cosmology_workflow.inference.cobaya_sparc import RelationLikelihood, run_cobaya
-from cosmology_workflow.workflows import load_path_config
+from cosmology_workflow import load_path_config
 
 
 def main(config_file: str | Path | None = None) -> None:

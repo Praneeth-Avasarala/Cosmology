@@ -17,7 +17,7 @@ from cosmology_workflow.data.camels_subfind import (
     select_tng_galaxies,
 )
 from cosmology_workflow.data.sparc import derive_sparc_central_dm, read_sparc_tables
-from cosmology_workflow.workflows import load_path_config
+from cosmology_workflow import load_path_config
 
 
 PARAMETERS = {
@@ -136,7 +136,7 @@ def build(
         for path in root.rglob("*") if path.is_file()
     })
     manifest = {
-        "created_by": "cosmology_workflow.workflows.real_data",
+        "created_by": "workflows.prepare_camels_sparc",
         "path_configuration": dict(path_configuration or {}),
         "source_urls": {
             "camels_catalog_mirror": "https://users.flatironinstitute.org/~camels/FOF_Subfind/IllustrisTNG/",

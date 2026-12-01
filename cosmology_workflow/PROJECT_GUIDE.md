@@ -14,12 +14,23 @@ cosmology_workflow/
 ├── data/         readers and normalized scientific data models
 ├── forward/      simulation-backed prediction components
 ├── inference/    likelihoods and inference implementations
-└── workflows/    path loading, orchestration, and provenance records
+├── analysis.py   reusable grid-analysis runner
+├── holdout.py    simulation holdout utility
+├── paths.py      experiment path configuration
+└── provenance.py structured run provenance models
+
+workflows/
+├── prepare_camels_sparc.py  CAMELS/SPARC preparation pipeline
+├── run_camels_sparc.py      CAMELS/SPARC inference pipeline
+└── synthetic_demo.py        generated-data workflow demonstration
 ```
 
-The package-level exports are collected in each folder's `__init__.py`. Import
-those public names for normal use; source-specific modules remain available
-when an implementation detail or provider-specific option is needed.
+The package-level exports are collected in `cosmology_workflow/__init__.py` and
+the component folders' `__init__.py` files. Import those public names for
+normal use; source-specific modules remain available when an implementation
+detail or provider-specific option is needed. The repository-level
+`workflows/` directory contains runnable research pipelines and is separate
+from the reusable library components.
 
 ## Current reusable interfaces
 
@@ -42,7 +53,7 @@ observables should remain explicit in the preparation code that applies them.
 
 ### Workflow composition and inference
 
-[`workflows/grid_analysis.py`](workflows/grid_analysis.py) exposes
+[`analysis.py`](analysis.py) exposes
 `run_grid_analysis`. It accepts:
 
 - a prepared `MeasurementSet`;
@@ -65,7 +76,7 @@ component and an orchestration function that records its effective settings.
 
 ### Provenance
 
-[`workflows/provenance.py`](workflows/provenance.py) provides
+[`provenance.py`](provenance.py) provides
 `DataSourceProvenance`, `InputFileProvenance`, `ComponentProvenance`, and
 `RunProvenance`. The caller supplies source identities and preparation/model
 details; file size and SHA-256 are optional values. The grid runner records
@@ -74,7 +85,7 @@ Inference identity and the baseline grid settings are recorded by the runner.
 
 The real-data preparation and inference commands are source-specific paths:
 preparation writes `data_manifest.json` with source and derived-file details,
-while the inference example writes separate holdout and SPARC summary JSON
+while the inference workflow writes separate holdout and SPARC summary JSON
 files. Those summaries include the path-configuration record and posterior
 statistics, but they are not yet combined into the generic `run_record.json`
 schema. Use the generic grid runner or add an explicit composition layer when
@@ -82,7 +93,7 @@ you need one comparable record across a different set of components.
 
 ### Paths
 
-[`workflows/path_config.py`](workflows/path_config.py) loads the experiment
+[`paths.py`](paths.py) loads the experiment
 TOML into an `ExperimentPaths` object. It resolves `project_root` relative to
 the TOML file, then resolves the data and output paths relative to that root.
 Current entry points accept `--config`; library functions receive resolved
@@ -132,20 +143,20 @@ matches the change:
    and authentication work out of readers and module import paths. Build and
    inspect an acquisition plan before submitting remote transfers.
 
-There are two end-to-end validation paths in `examples/`. The synthetic
-example exercises the reusable grid-analysis composition. The CAMELS/SPARC
-example exercises source-specific readers, preparation, and Cobaya inference.
-They show distinct implemented paths, rather than a single interchangeable
-pipeline; their commands and required inputs are summarized in
-[`examples/README.md`](../examples/README.md).
+There are two end-to-end validation workflows in the top-level `workflows/`
+directory. `synthetic_demo.py` exercises the reusable grid-analysis
+composition. `prepare_camels_sparc.py` and `run_camels_sparc.py` exercise the
+source-specific readers, preparation, and Cobaya inference. They show distinct
+implemented paths, rather than a single interchangeable pipeline. Run
+commands and input locations are documented in the [root README](../README.md).
 
 ## Reference files
 
-- [`workflows/grid_analysis.py`](workflows/grid_analysis.py): generic grid
+- [`analysis.py`](analysis.py): generic grid
   runner and output schema.
-- [`workflows/real_data.py`](workflows/real_data.py): CAMELS/SPARC data
-  preparation and data manifest.
-- [`examples/run_real_camels_sparc.py`](../examples/run_real_camels_sparc.py):
+- [`../workflows/prepare_camels_sparc.py`](../workflows/prepare_camels_sparc.py):
+  CAMELS/SPARC data preparation and data manifest.
+- [`../workflows/run_camels_sparc.py`](../workflows/run_camels_sparc.py):
   source-specific inference entry point and summary records.
-- [`examples/synthetic_two_stage.py`](../examples/synthetic_two_stage.py):
+- [`../workflows/synthetic_demo.py`](../workflows/synthetic_demo.py):
   use of the generic runner with caller-supplied provenance.
