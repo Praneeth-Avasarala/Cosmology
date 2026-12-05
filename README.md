@@ -19,13 +19,13 @@ Plan the next observation or experiment
   └────────────────────────────────────→ Observe again
 ```
 
-This project is A Python toolkit motivated by making that loop easier to carry out and compare across experiments. It provides reusable workflow components for connecting data, preparation, predictions, inference, and run records, so researchers can change their scientific choices, understand how those choices affect results, assemble reproducible research workflows from
+This project is a Python toolkit motivated by making this loop easier to carry out and compare across experiments. It provides reusable workflow components for connecting data, preparation, predictions, inference, and run records, so researchers can change their scientific choices, understand how those choices affect results, assemble reproducible research workflows from
 replaceable components. The framework supports the research process; researchers define and validate the science.
 
-The project is early-stage. Researchers can replace or add components when
+This project is early-stage. Researchers can replace or add components when
 their workflow requires different methods. 
 
-## What researchers plug in
+## What researchers can plug in
 
 For a research problem, define or select:
 
