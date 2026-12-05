@@ -1,6 +1,6 @@
 # Global Landscape of Astronomical Science Platforms : Useful for Cloud-based "bring-your-code-to-the-data" Workflows  
 
-**There are roughly a dozen major cloud-based astronomical Science Platforms globally, built around the same core model: co-locating Jupyter notebooks, SQL/TAP databases, and containerized compute next to petabyte-scale survey archives.** Each major observatory or space agency operates its own platform tied to the data it produces.
+**There are roughly a dozen major cloud-based astronomical Science Platforms globally, built around the same core model: co-locating Jupyter notebooks, SQL/TAP databases, and containerized compute with direct zero-egress access to multiple petabyte-scale survey archives.** Each major observatory or space agency operates its own platform tied to the data it produces.
 
 
 |Platform|Operator|Primary Datasets & Cosmology Relevance|Compute & Storage Highlights|Access Policy|
