@@ -58,7 +58,7 @@ experiment paths and settings
         -> inference component
         -> posterior artifact + run_record.json
 ```
-## Useful Global Landscape of Astronomical Science Platforms for Cloud-based "bring-your-code-to-the-data" Workflows  
+## Global Landscape of Astronomical Science Platforms : Useful for Cloud-based "bring-your-code-to-the-data" Workflows  
 
 **There are roughly a dozen major cloud-based astronomical Science Platforms globally, built around the same core model: co-locating Jupyter notebooks, SQL/TAP databases, and containerized compute next to petabyte-scale survey archives.** Each major observatory or space agency operates its own platform tied to the data it produces.
 
