@@ -73,6 +73,38 @@ experiment paths and settings
 - **The "Hub-and-Spoke" Workflow:** Because every platform exposes Python APIs (`astroquery`, `pyvo`, `datalab`, `sparclclient`), you don't have to pick just one. You can use **ESA Datalabs** or **Astro Data Lab** to run heavy SQL/ADQL filters close to the raw survey disks, and pull only the reduced summary tables into whichever container has the setup you prefer.
 
 
+## Package map
+
+```text
+cosmology_workflow/
+├── acquisition/  source registry, selection plans, and retrieval adapters
+├── data/         readers and normalized scientific data models
+├── forward/      simulation-backed prediction components
+├── inference/    likelihoods and inference implementations
+├── analysis.py   reusable grid-analysis runner
+├── holdout.py    simulation holdout utility
+├── paths.py      experiment path configuration
+└── provenance.py structured run provenance models
+
+workflows/  
+├── prepare_camels_sparc.py  CAMELS/SPARC preparation pipeline
+├── run_camels_sparc.py      CAMELS/SPARC inference pipeline
+└── synthetic_demo.py        generated-data workflow demonstration
+```
+
+The package-level exports are collected in `cosmology_workflow/__init__.py` and
+the component folders' `__init__.py` files. Import those public names for
+normal use; source-specific modules remain available when an implementation
+detail or provider-specific option is needed. The repository-level
+`workflows/` directory contains runnable research pipelines and is separate
+from the reusable library components.
+
+See the ['Recommended-setup.md'](/Recommended-setup.md) for recommended workflow setup when working with Big Data. 
+
+The package is designed to grow from concrete use cases. Add or replace the
+component that matches your research need, keep assumptions explicit, and
+record the effective choices so runs can be compared and reproduced.
+
 ## Start a workflow
 
 From the repository root, install the package in editable mode. The `real-data`
@@ -155,18 +187,4 @@ parts of another researcher's workflow.
   followed by `.venv/bin/python -m workflows.run_camels_sparc --config configs/paths.toml`.
   See the [simulation sources](data_sources/simulations.md) and
   [observation sources](data_sources/observations.md).
-
-## Package map
-
-- `acquisition/`: explicit source discovery, planning, and provider adapters.
-- `data/`: source readers and normalized data models.
-- `forward/`: replaceable prediction components.
-- `inference/`: likelihood and inference implementations.
-- `workflows/`: runnable research pipelines; shared workflow helpers are
-  modules in `cosmology_workflow/`.
-
-The package is designed to grow from concrete use cases. Add or replace the
-component that matches your research need, keep assumptions explicit, and
-record the effective choices so runs can be compared and reproduced.
-
 

@@ -2,7 +2,7 @@
 
 ## Why 
 
-A hub-and-spoke workflow eliminates the three biggest bottlenecks of a pure hub-only workflow: massive network downloads, local storage exhaustion, and redundant data engineering.**==
+A hub-and-spoke workflow eliminates the three biggest bottlenecks of a pure hub-only workflow: massive network downloads, local storage exhaustion, and redundant data engineering.
 
 In a **hub-only workflow**, your central machine (or single cloud container) has to pull raw survey catalogs and FITS files over the internet, store them locally, and run heavy table joins in its own RAM/CPU. Moving to hub-and-spoke fixes this in four concrete ways:
 
@@ -32,7 +32,7 @@ While hub-and-spoke is strictly better for **catalogs and targeted spectra**, a 
 
 ## 1. Architecture of a Cosmology Hub-and-Spoke Setup
 
-==**The hub-and-spoke workflow treats one environment (either your local Ubuntu machine or a high-RAM container like SciServer/ESA Datalabs) as your central "Hub" for orchestration, AI coding agents, and heavy statistical inference, while treating remote science platforms (like Astro Data Lab or MAST) as "Spokes" that execute heavy SQL queries and cutouts close to their raw petabyte archives.**==
+**The hub-and-spoke workflow treats one environment (either your local Ubuntu machine or a high-RAM container like SciServer/ESA Datalabs) as your central "Hub" for full pipeline orchestration, while treating remote science platforms (like Astro Data Lab or MAST) as "Spokes" that execute heavy SQL queries and cutouts close to their raw petabyte archives.**
 
 Instead of downloading terabytes of raw FITS files or running out of RAM on a 3–9 GB notebook server, you push the heavy data reduction out to the Spokes and pull only compact, analysis-ready summary tables back to your Hub.
 
