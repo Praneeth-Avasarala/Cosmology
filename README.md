@@ -51,27 +51,6 @@ experiment paths and settings
         -> inference component
         -> posterior artifact + run_record.json
 ```
-## Global Landscape of Astronomical Science Platforms : Useful for Cloud-based "bring-your-code-to-the-data" Workflows  
-
-**There are roughly a dozen major cloud-based astronomical Science Platforms globally, built around the same core model: co-locating Jupyter notebooks, SQL/TAP databases, and containerized compute next to petabyte-scale survey archives.** Each major observatory or space agency operates its own platform tied to the data it produces.
-
-
-|Platform|Operator|Primary Datasets & Cosmology Relevance|Compute & Storage Highlights|Access Policy|
-|---|---|---|---|---|
-|**[SciServer](https://heasarc.gsfc.nasa.gov/docs/sciserver/)**|Johns Hopkins University (IDIES) + NASA HEASARC|**SDSS / eBOSS**, NASA HEASARC (Chandra, Fermi, NICER), Millennium & Indra simulations|Shared interactive containers; up to **32 cores / 240 GB RAM** batch jobs; **10 GB** default persistent storage|Open worldwide via free registration|
-|**[ESA Datalabs](https://datalabs.esa.int/)**|European Space Agency (ESA)|**Euclid** (Q1, Q2, ERO weak lensing & galaxy clustering), Gaia DR3, Planck, XMM-Newton, JWST/HST|**32 GB RAM** (2 cores) per instance; **100 GB** personal storage; direct mounted Euclid volumes|Open via free self-registration (proprietary data restricted to consortium)|
-|**[NOIRLab Astro Data Lab](https://datalab.noirlab.edu/)**|NSF NOIRLab|**DESI** (EDR & DR1), **DES DR1/DR2**, Legacy Surveys, Gaia DR3, NSC|**3–9 GB RAM** (cloud tiers); **~1 TB** VOSpace file storage; **~250 GB** personal PostgreSQL (`MyDB`)|Open worldwide via free registration|
-|**[Rubin Science Platform (RSP)](https://rsp.lsst.io/)**|Vera C. Rubin Observatory (NSF / DOE)|**Rubin / LSST** (10-year optical survey for dark energy, weak lensing, supernovae, transients)|**16–32 GB RAM** (4 cores) default notebooks; **35–40 GB** personal storage; batch & GPU allocations via proposals|Restricted to LSST data-rights holders (US, Chile, & in-kind international partners)|
-|**CANFAR Science Platform**|Canadian Astronomy Data Centre (CADC)|JWST, ALMA, Gemini, CFHT, VLASS, and Canadian Rubin/Euclid mirror products|Kubernetes container orchestration (Jupyter, CARTA, X11 desktops); scalable group storage & compute|Open registration (group allocations via Canadian/collaborator projects)|
-|**[MAST / TIKE](https://archive.stsci.edu/)**|Space Telescope Science Institute (STScI / NASA)|**JWST**, **Hubble (HST)**, **Roman** (upcoming dark energy space telescope), TESS, Kepler|AWS cloud-hosted JupyterHub environments co-located with S3 archive buckets|Open registration (proprietary periods apply to new observations)|
-|**[NERSC (Science Gateways)](https://www.nersc.gov/)**|U.S. Dept. of Energy (Berkeley Lab)|**DESI** full production releases, **DESC** (Rubin Dark Energy Science Collaboration), CMB-S4, AbacusSummit mocks|Full supercomputing HPC (Perlmutter CPU/GPU nodes) + JupyterHub portal|Restricted to DOE-funded project allocations (e.g., DESI/DESC members)|
-
-
-- **Open to anyone right now:** **[Astro Data Lab](https://datalab.noirlab.edu/)**, **[SciServer](https://heasarc.gsfc.nasa.gov/docs/sciserver/)**, **[ESA Datalabs](https://datalabs.esa.int/)**, and **[MAST](https://archive.stsci.edu/)** let you sign up for free and immediately analyze public releases (including DESI DR1, DES DR2, Euclid Q1/Q2, and SDSS).
-- **Gated by collaboration/data rights:** **Rubin Science Platform** and **NERSC** require institutional data rights or collaboration membership (such as LSST DESC or DESI) to access proprietary data and heavy compute.
-    
-- **The "Hub-and-Spoke" Workflow:** Because every platform exposes Python APIs (`astroquery`, `pyvo`, `datalab`, `sparclclient`), you don't have to pick just one. You can use **ESA Datalabs** or **Astro Data Lab** to run heavy SQL/ADQL filters close to the raw survey disks, and pull only the reduced summary tables into whichever container has the setup you prefer.
-
 
 ## Package map
 
@@ -162,9 +141,7 @@ print(run.posterior_path, run.record_path)
 The output directory contains `posterior.json` and `run_record.json`. The run
 record captures the normalized measurement vector, supplied source and
 preparation provenance, forward-model details, inference settings, parameter
-grid, result summary, and posterior checksum. See the
-[`package architecture guide`](cosmology_workflow/PROJECT_GUIDE.md) for the
-component boundaries and extension points.
+grid, result summary, and posterior checksum.
 
 ## Organize experiment paths
 
