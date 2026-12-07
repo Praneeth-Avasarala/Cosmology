@@ -61,9 +61,11 @@ cosmology_workflow/
 ├── forward/      simulation-backed prediction components
 ├── inference/    likelihoods and inference implementations
 ├── analysis.py   reusable grid-analysis runner
+├── plotting.py   useful plotting functions to visualize data
 ├── holdout.py    simulation holdout utility
 ├── paths.py      experiment path configuration
 └── provenance.py structured run provenance models
+
 
 examples/  
 ├── prepare_camels_sparc.py  CAMELS/SPARC preparation pipeline
@@ -106,10 +108,11 @@ placeholder values and callable with those for your analysis.
 ```python
 from cosmology_workflow import load_path_config
 ```
-### 2. Download and save the required data
+### 2. Download, plot, visualize and save the required data
 
 ```python
 from cosmology_workflow.acquisition
+from cosmology_workflow import apply_space_style
 ```
 See the [simulation sources](data_sources/simulations.md) and [observation sources](data_sources/observations.md).
 
