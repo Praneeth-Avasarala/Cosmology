@@ -65,7 +65,7 @@ cosmology_workflow/
 ├── paths.py      experiment path configuration
 └── provenance.py structured run provenance models
 
-workflows/  
+examples/  
 ├── prepare_camels_sparc.py  CAMELS/SPARC preparation pipeline
 ├── run_camels_sparc.py      CAMELS/SPARC inference pipeline
 └── synthetic_demo.py        generated-data workflow demonstration
@@ -75,7 +75,7 @@ The package-level exports are collected in `cosmology_workflow/__init__.py` and
 the component folders' `__init__.py` files. Import those public names for
 normal use; source-specific modules remain available when an implementation
 detail or provider-specific option is needed. The repository-level
-`workflows/` directory contains runnable research pipelines and is separate
+`examples/` directory contains runnable research pipelines and is separate
 from the reusable library components.
 
 See the ['Recommended-setup.md'](/Recommended-setup.md) for recommended workflow setup when working with Big Data. 
@@ -177,10 +177,10 @@ and conclusions are specific to those demonstrations; they are not required
 parts of another researcher's workflow.
 
 - Run the synthetic workflow without astronomy data:
-  `.venv/bin/python -m workflows.synthetic_demo`
+  `.venv/bin/python -m examples.synthetic_demo`
 - Run CAMELS/SPARC preparation and inference after obtaining its inputs:
-  `.venv/bin/python -m workflows.prepare_camels_sparc --config configs/paths.toml`
-  followed by `.venv/bin/python -m workflows.run_camels_sparc --config configs/paths.toml`.
+  `.venv/bin/python -m examples.prepare_camels_sparc --config configs/paths.toml`
+  followed by `.venv/bin/python -m examples.run_camels_sparc --config configs/paths.toml`.
   See the [simulation sources](data_sources/simulations.md) and
   [observation sources](data_sources/observations.md).
 
