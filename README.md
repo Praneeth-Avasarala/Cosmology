@@ -111,6 +111,8 @@ from cosmology_workflow import load_path_config
 ```python
 from cosmology_workflow.acquisition
 ```
+See the [simulation sources](data_sources/simulations.md) and [observation sources](data_sources/observations.md).
+
 ### 3. Process the downloaded data and Prepare it for Inference
 
 ```python
@@ -181,6 +183,4 @@ parts of another researcher's workflow.
 - Run CAMELS/SPARC preparation and inference after obtaining its inputs:
   `.venv/bin/python -m examples.prepare_camels_sparc --config configs/paths.toml`
   followed by `.venv/bin/python -m examples.run_camels_sparc --config configs/paths.toml`.
-  See the [simulation sources](data_sources/simulations.md) and
-  [observation sources](data_sources/observations.md).
 
