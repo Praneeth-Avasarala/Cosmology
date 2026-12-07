@@ -10,6 +10,9 @@ from .provenance import (
     RunProvenance,
 )
 
+
+from .plotting import apply_space_style, set_polar_labels
+
 __version__ = "0.1.0"
 
 __all__ = [
@@ -23,4 +26,6 @@ __all__ = [
     "load_path_config",
     "run_grid_analysis",
     "split_simulation_runs",
+    "apply_space_style", 
+    "set_polar_labels"
 ]
