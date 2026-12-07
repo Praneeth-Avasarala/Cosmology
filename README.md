@@ -86,6 +86,7 @@ record the effective choices so runs can be compared and reproduced.
 
 ## Start a workflow
 
+
 From the repository root, install the package in editable mode. The `real-data`
 extra installs the numerical and inference dependencies used by the current
 components; data files and optional acquisition clients are separate.
@@ -99,6 +100,24 @@ Use the package-level data and workflow interfaces to pass normalized
 measurements, your forward model and parameter grid, and provenance describing
 your choices. This abbreviated example shows the interface; replace its
 placeholder values and callable with those for your analysis.
+
+### 1. Define input/output data paths
+
+```python
+from cosmology_workflow import load_path_config
+```
+### 2. Download and save the required data
+
+```python
+from cosmology_workflow.acquisition
+```
+### 3. Process the downloaded data and Prepare it for Inference
+
+```python
+from cosmology_workflow.data
+```
+
+### 4. Perform Inference. Record decisions, data provenance, inference methods & results. 
 
 ```python
 from cosmology_workflow.data import MeasurementSet
