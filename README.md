@@ -111,7 +111,7 @@ from cosmology_workflow import load_path_config
 ### 2. Download, plot, visualize and save the required data
 
 ```python
-from cosmology_workflow.acquisition
+from cosmology_workflow.acquisition import AcquisitionPlan
 from cosmology_workflow import apply_space_style
 ```
 See the [simulation sources](data_sources/simulations.md) and [observation sources](data_sources/observations.md).
