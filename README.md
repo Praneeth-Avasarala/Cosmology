@@ -113,8 +113,12 @@ from cosmology_workflow import load_path_config
 from cosmology_workflow.acquisition import AcquisitionPlan
 from cosmology_workflow import apply_space_style
 ```
-See the ['Recommended-setup.md'](/Recommended-setup.md) for recommended workflow setup when working with Big Data. 
+
 See the [simulation sources](data_sources/simulations.md) and [observation sources](data_sources/observations.md).
+
+
+See the ['Recommended-setup.md'](/Recommended-setup.md) for recommended workflow 
+setup when working with Big Data.
 
 ### 3. Process the downloaded data and Prepare it for Inference
 
