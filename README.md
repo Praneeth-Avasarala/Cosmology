@@ -91,7 +91,10 @@ The package is designed to grow from concrete use cases. Add or replace the
 component that matches your research need, keep assumptions explicit, and
 record the effective choices so runs can be compared and reproduced.
 
-## Start a workflow
+
+<details>
+
+<summary><h2>Start a workflow<h3></summary>
 
 From the repository root, install the package in editable mode. The `real-data`
 extra installs the numerical and inference dependencies used by the current
@@ -107,112 +110,114 @@ measurements, your forward model and parameter grid, and provenance describing
 your choices. This abbreviated example shows the interface; replace its
 placeholder values and callable with those for your analysis.
 
-<details>
+    <details>
 
-<summary><h3>0. Decide on the research problem. Scan the existing literature landscape<h3></summary>
+    <summary><h3>0. Decide on the research problem. Scan the existing literature landscape<h3></summary>
 
-#### [ArXiv](https://arxiv.org/archive/)
+    #### [ArXiv](https://arxiv.org/archive/)
 
-- Archives
-	- [Astrophysics](https://arxiv.org/archive/astro-ph) (astro-ph)
-	- [General Relativity and Quantum Cosmology](https://arxiv.org/archive/gr-qc) (gr-qc)
-	- High Energy physics
-		- [High Energy Physics - Experiment](https://arxiv.org/archive/hep-ex) (hep-ex)
-		- [High Energy Physics - Lattice](https://arxiv.org/archive/hep-lat) (hep-lat)
-		- [High Energy Physics - Phenomenology](https://arxiv.org/archive/hep-ph) (hep-ph)
-		- [High Energy Physics - Theory](https://arxiv.org/archive/hep-th) (hep-th)
-	- [Physics](https://arxiv.org/archive/physics) (physics)
-	- [Quantum Physics](https://arxiv.org/archive/quant-ph) (quant-ph)
+    - Archives
+	    - [Astrophysics](https://arxiv.org/archive/astro-ph) (astro-ph)
+	    - [General Relativity and Quantum Cosmology](https://arxiv.org/archive/gr-qc) (gr-qc)
+	    - High Energy physics
+		    - [High Energy Physics - Experiment](https://arxiv.org/archive/hep-ex) (hep-ex)
+		    - [High Energy Physics - Lattice](https://arxiv.org/archive/hep-lat) (hep-lat)
+		    - [High Energy Physics - Phenomenology](https://arxiv.org/archive/hep-ph) (hep-ph)
+		    - [High Energy Physics - Theory](https://arxiv.org/archive/hep-th) (hep-th)
+	    - [Physics](https://arxiv.org/archive/physics) (physics)
+	    - [Quantum Physics](https://arxiv.org/archive/quant-ph) (quant-ph)
 
-#### [Monthly Notices of the Royal Astronomical Society](https://academic.oup.com/mnras)
+    #### [Monthly Notices of the Royal Astronomical Society](https://academic.oup.com/mnras)
 
-#### [Nature](https://www.nature.com/)
+    #### [Nature](https://www.nature.com/)
 
-</details>
+    </details>
 
-<details>
+    <details>
 
-<summary><h3>1. Define input/output data paths<h3></summary>
-
-
-```python
-from cosmology_workflow import load_path_config
-```
-
-</details>
-
-<details>
-
-<summary><h3>2. Download, plot, visualize and save the required data<h3></summary>
-
-```python
-from cosmology_workflow.acquisition import AcquisitionPlan
-from cosmology_workflow import apply_space_style
-```
-
-See the [simulation sources](data_sources/simulations.md) and [observation sources](data_sources/observations.md).
+    <summary><h3>1. Define input/output data paths<h3></summary>
 
 
-See the ['Recommended-setup.md'](/Recommended-setup.md) for recommended workflow 
-setup when working with Big Data.
+    ```python
+    from cosmology_workflow import load_path_config
+    ```
 
-</details>
+    </details>
 
-<details>
+    <details>
 
-<summary><h3>3. Process the downloaded data and Prepare it for Inference<h3></summary>
+    <summary><h3>2. Download, plot, visualize and save the required data<h3></summary>
 
-```python
-from cosmology_workflow.data
-```
-</details>
+    ```python
+    from cosmology_workflow.acquisition import AcquisitionPlan
+    from cosmology_workflow import apply_space_style
+    ```
 
-<details>
+    See the [simulation sources](data_sources/simulations.md) and [observation sources](data_sources/observations.md).
 
-<summary><h3>4. Perform Inference & record decisions, data provenance, methods & results<h3></summary>
 
-```python
-from cosmology_workflow.data import MeasurementSet
-from cosmology_workflow import (
-    ComponentProvenance,
-    DataSourceProvenance,
-    RunProvenance,
-    run_grid_analysis,
-)
+    See the ['Recommended-setup.md'](/Recommended-setup.md) for recommended workflow 
+    setup when working with Big Data.
 
-measurements = MeasurementSet(
-    observable="your_observable",
-    values=(1.2, 1.8),
-    standard_deviations=(0.2, 0.3),
-    unit="your_unit",
-    source="your_prepared_dataset",
-)
-provenance = RunProvenance(
-    data_sources=(DataSourceProvenance(source_id="survey", dataset="release"),),
-    preparation=ComponentProvenance(
-        component_id="my_project.prepare",
-        configuration={"selection": "record your choices"},
-    ),
-    forward_model=ComponentProvenance(
-        component_id="my_project.predict",
-        configuration={"model": "record your settings"},
-    ),
-)
-run = run_grid_analysis(
-    measurements,
-    forward_model=my_forward_model,
-    parameter_grid={"parameter": (0.5, 1.0, 1.5)},
-    run_id="experiment-001",
-    provenance=provenance,
-    output_dir="runs/experiment-001",
-)
-print(run.posterior_path, run.record_path)
-```
+    </details>
 
-The output directory contains `posterior.json` and `run_record.json`. The run
-record captures the normalized measurement vector, supplied source and
-preparation provenance, forward-model details, inference settings, parameter
-grid, result summary, and posterior checksum.
+    <details>
+
+    <summary><h3>3. Process the downloaded data and Prepare it for Inference<h3></summary>
+
+    ```python
+    from cosmology_workflow.data
+    ```
+    </details>
+
+    <details>
+
+    <summary><h3>4. Perform Inference & record decisions, data provenance, methods & results<h3></summary>
+
+    ```python
+    from cosmology_workflow.data import MeasurementSet
+    from cosmology_workflow import (
+        ComponentProvenance,
+        DataSourceProvenance,
+        RunProvenance,
+        run_grid_analysis,
+    )
+
+    measurements = MeasurementSet(
+        observable="your_observable",
+        values=(1.2, 1.8),
+        standard_deviations=(0.2, 0.3),
+        unit="your_unit",
+        source="your_prepared_dataset",
+    )
+    provenance = RunProvenance(
+        data_sources=(DataSourceProvenance(source_id="survey", dataset="release"),),
+        preparation=ComponentProvenance(
+            component_id="my_project.prepare",
+            configuration={"selection": "record your choices"},
+        ),
+        forward_model=ComponentProvenance(
+            component_id="my_project.predict",
+            configuration={"model": "record your settings"},
+        ),
+    )
+    run = run_grid_analysis(
+        measurements,
+        forward_model=my_forward_model,
+        parameter_grid={"parameter": (0.5, 1.0, 1.5)},
+        run_id="experiment-001",
+        provenance=provenance,
+        output_dir="runs/experiment-001",
+    )
+    print(run.posterior_path, run.record_path)
+    ```
+
+    The output directory contains `posterior.json` and `run_record.json`. The run
+    record captures the normalized measurement vector, supplied source and
+    preparation provenance, forward-model details, inference settings, parameter
+    grid, result summary, and posterior checksum.
+
+    </details>
 
 </details>
 
