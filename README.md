@@ -10,7 +10,7 @@ block-beta
     space A["Observe / collect<br/>real-world data"] space
     space space space
     F["Plan next observation<br/>or experiment"] space B["Develop or refine<br/>hypothesis / model"]
-    space center(("Cosmological<br/>Research Loop")) space
+    space center(("Research Loop")) space
     E["Infer parameters &<br/>assess hypothesis"] space C["Generate predictions &<br/>mock observations"]
     space space space
     space D["Compare predictions<br/>with observations"] space
