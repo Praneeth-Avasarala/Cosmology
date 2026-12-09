@@ -25,7 +25,6 @@ block-beta
     style center fill:#e8eef5,stroke:#2b5b84,stroke-width:2px,color:#111111
 ```
 
-
 This project is a Python toolkit motivated by making this loop easier to carry out and compare across experiments. It provides reusable workflow components for connecting data, preparation, predictions, inference, and run records, so researchers can change their scientific choices, understand how those choices affect results, assemble reproducible research workflows from
 replaceable components. The framework supports the research process; researchers define and validate the science.
 
@@ -94,7 +93,6 @@ record the effective choices so runs can be compared and reproduced.
 
 ## Start a workflow
 
-
 From the repository root, install the package in editable mode. The `real-data`
 extra installs the numerical and inference dependencies used by the current
 components; data files and optional acquisition clients are separate.
@@ -108,6 +106,26 @@ Use the package-level data and workflow interfaces to pass normalized
 measurements, your forward model and parameter grid, and provenance describing
 your choices. This abbreviated example shows the interface; replace its
 placeholder values and callable with those for your analysis.
+
+### 0. Decide on the research problem. Scan the existing literature landscape. 
+
+#### [ArXiv](https://arxiv.org/archive/)
+
+- Archives
+	- [Astrophysics](https://arxiv.org/archive/astro-ph) (astro-ph)
+	- [General Relativity and Quantum Cosmology](https://arxiv.org/archive/gr-qc) (gr-qc)
+	- High Energy physics
+		- [High Energy Physics - Experiment](https://arxiv.org/archive/hep-ex) (hep-ex)
+		- [High Energy Physics - Lattice](https://arxiv.org/archive/hep-lat) (hep-lat)
+		- [High Energy Physics - Phenomenology](https://arxiv.org/archive/hep-ph) (hep-ph)
+		- [High Energy Physics - Theory](https://arxiv.org/archive/hep-th) (hep-th)
+	- [Physics](https://arxiv.org/archive/physics) (physics)
+	- [Quantum Physics](https://arxiv.org/archive/quant-ph) (quant-ph)
+
+#### [Monthly Notices of the Royal Astronomical Society](https://academic.oup.com/mnras)
+
+#### [Nature](https://www.nature.com/)
+
 
 ### 1. Define input/output data paths
 
@@ -197,4 +215,5 @@ parts of another researcher's workflow.
 - Run CAMELS/SPARC preparation and inference after obtaining its inputs:
   `.venv/bin/python -m examples.prepare_camels_sparc --config configs/paths.toml`
   followed by `.venv/bin/python -m examples.run_camels_sparc --config configs/paths.toml`.
+
 
