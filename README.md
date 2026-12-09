@@ -4,20 +4,27 @@
 
 Cosmological research moves through an iterative loop:
 
-```text
-Observe / collect real world data
-  ↓
-Develop or refine a hypothesis or theoretical model
-  ↓
-Generate predictions and mock observations
-  ↓
-Compare predictions with observations
-  ↓
-Infer model parameters and assess the hypothesis
-  ↓
-Plan the next observation or experiment
-  └────────────────────────────────────→ Observe again
+```mermaid
+block-beta
+    columns 3
+    space A["Observe / collect<br/>real-world data"] space
+    space space space
+    F["Plan next observation<br/>or experiment"] space B["Develop or refine<br/>hypothesis / model"]
+    space center(("Cosmological<br/>Research Loop")) space
+    E["Infer parameters &<br/>assess hypothesis"] space C["Generate predictions &<br/>mock observations"]
+    space space space
+    space D["Compare predictions<br/>with observations"] space
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F -- "Observe again" --> A
+
+    style center fill:#e8eef5,stroke:#2b5b84,stroke-width:2px,color:#111111
 ```
+
 
 This project is a Python toolkit motivated by making this loop easier to carry out and compare across experiments. It provides reusable workflow components for connecting data, preparation, predictions, inference, and run records, so researchers can change their scientific choices, understand how those choices affect results, assemble reproducible research workflows from
 replaceable components. The framework supports the research process; researchers define and validate the science.
