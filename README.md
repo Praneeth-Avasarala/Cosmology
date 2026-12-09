@@ -169,7 +169,7 @@ from cosmology_workflow.data
 
 <details>
 
-<summary><h3>4. Perform Inference. Record decisions, data provenance, inference methods & results<h3></summary>
+<summary><h3>4. Perform Inference & record decisions, data provenance, methods & results<h3></summary>
 
 ```python
 from cosmology_workflow.data import MeasurementSet
