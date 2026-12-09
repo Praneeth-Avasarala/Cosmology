@@ -141,7 +141,9 @@ from cosmology_workflow import load_path_config
 
 </details>
 
-### 2. Download, plot, visualize and save the required data
+<details>
+
+<summary><h3>2. Download, plot, visualize and save the required data<h3></summary>
 
 ```python
 from cosmology_workflow.acquisition import AcquisitionPlan
@@ -154,13 +156,20 @@ See the [simulation sources](data_sources/simulations.md) and [observation sourc
 See the ['Recommended-setup.md'](/Recommended-setup.md) for recommended workflow 
 setup when working with Big Data.
 
-### 3. Process the downloaded data and Prepare it for Inference
+</details>
+
+<details>
+
+<summary><h3>3. Process the downloaded data and Prepare it for Inference<h3></summary>
 
 ```python
 from cosmology_workflow.data
 ```
+</details>
 
-### 4. Perform Inference. Record decisions, data provenance, inference methods & results. 
+<details>
+
+<summary><h3>4. Perform Inference. Record decisions, data provenance, inference methods & results<h3></summary>
 
 ```python
 from cosmology_workflow.data import MeasurementSet
@@ -204,6 +213,8 @@ The output directory contains `posterior.json` and `run_record.json`. The run
 record captures the normalized measurement vector, supplied source and
 preparation provenance, forward-model details, inference settings, parameter
 grid, result summary, and posterior checksum.
+
+</details>
 
 ## Organize experiment paths
 
