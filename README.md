@@ -107,7 +107,9 @@ measurements, your forward model and parameter grid, and provenance describing
 your choices. This abbreviated example shows the interface; replace its
 placeholder values and callable with those for your analysis.
 
-### 0. Decide on the research problem. Scan the existing literature landscape. 
+<details>
+
+<summary><h3>0. Decide on the research problem. Scan the existing literature landscape<h3></summary>
 
 #### [ArXiv](https://arxiv.org/archive/)
 
@@ -126,12 +128,19 @@ placeholder values and callable with those for your analysis.
 
 #### [Nature](https://www.nature.com/)
 
+</details>
 
-### 1. Define input/output data paths
+<details>
+
+<summary><h3>1. Define input/output data paths<h3></summary>
+
 
 ```python
 from cosmology_workflow import load_path_config
 ```
+
+</details>
+
 ### 2. Download, plot, visualize and save the required data
 
 ```python
