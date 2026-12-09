@@ -58,7 +58,9 @@ experiment paths and settings
         -> posterior artifact + run_record.json
 ```
 
-## Package map
+<details>
+
+<summary><h2>Package map<h2></summary>
 
 ```text
 cosmology_workflow/
@@ -91,10 +93,11 @@ The package is designed to grow from concrete use cases. Add or replace the
 component that matches your research need, keep assumptions explicit, and
 record the effective choices so runs can be compared and reproduced.
 
+</details>
 
 <details>
 
-<summary><h2>Start a workflow<h3></summary>
+<summary><h2>Start a workflow<h2></summary>
 
 From the repository root, install the package in editable mode. The `real-data`
 extra installs the numerical and inference dependencies used by the current
@@ -221,14 +224,21 @@ grid, result summary, and posterior checksum.
 
 </details>
 
-## Organize experiment paths
+
+<details>
+
+<summary><h2>Organize experiment paths<h2></summary>
 
 Copy [`configs/paths.toml`](configs/paths.toml) for an experiment and edit its
 paths. Entry points accept `--config path/to/experiment.toml`; relative paths
 are resolved from the configured project root. Library functions accept paths
 as arguments, so a workflow can also be assembled directly in Python.
 
-## Validation examples
+</details>
+
+<details>
+
+<summary><h2>Examples<h2></summary>
 
 The included synthetic and CAMELS/SPARC runs are examples used to exercise
 workflow handoffs, outputs, and provenance recording. Their scientific methods
@@ -241,4 +251,5 @@ parts of another researcher's workflow.
   `.venv/bin/python -m examples.prepare_camels_sparc --config configs/paths.toml`
   followed by `.venv/bin/python -m examples.run_camels_sparc --config configs/paths.toml`.
 
+</details>
 
