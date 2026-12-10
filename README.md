@@ -1,6 +1,7 @@
 # Cosmology Research Framework
 
-[Open the project website](https://praneeth-avasarala.github.io/Cosmology/)
+> [!TIP]
+> **Best Experience:** Open the [Interactive Project Web page](https://praneeth-avasarala.github.io/Cosmology/) in a **split tab** or side-by-side window so you can follow along with the repository code and documentation at the same time.
 
 Cosmological research moves through an iterative loop:
 
